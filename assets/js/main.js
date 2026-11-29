@@ -34,7 +34,8 @@
     if (!logo || document.body.hasAttribute('data-no-mcta')) return;
     var root = logo.getAttribute('href');
     var bar = document.createElement('div');
-    bar.className = 'm-cta';
+    /* 最初は隠しておき、ページの先頭を過ぎてから出す（開いた直後に下から出て引っ込む動きをなくす） */
+    bar.className = 'IntersectionObserver' in window ? 'm-cta hide' : 'm-cta';
     bar.innerHTML = '<a href="' + root + '#contact"><span>無料で相談する</span><small>2営業日以内にご連絡</small></a>';
     document.body.appendChild(bar);
     document.body.classList.add('has-mcta');
