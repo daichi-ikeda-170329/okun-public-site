@@ -37,13 +37,15 @@ GitHub Pages で公開する静的サイト。ビルドは不要で、ファイ�
 │   ├── js/demo/        AIのデモの動き（デモごとに 1 ファイル）
 │   ├── img/            ロゴ（webp）・ファビコン・アプリ用アイコン
 │   ├── img/demo/       デモの画像（架空の注文書・デモと制作見本の縮小画像）
-│   └── img/og/         ページごとの SNS 共有画像（1200×630）
+│   ├── img/og/         ページごとの SNS 共有画像（1200×630）
+│   └── img/shots/      端末の枠に入れる実際の画面・一覧の縮小画像（scripts/shots.mjs が作る）
 ├── og.jpg              SNS で共有したときの画像（1200×630）
 ├── o-kun-logo.png      構造化データ・Google に渡すロゴ
 ├── sitemap.xml         検索エンジン向けのページ一覧
 ├── llms.txt            AI アシスタント向けの会社案内（公式情報の要約）
 ├── site.webmanifest    ホーム画面に追加したときの名前とアイコン
 ├── scripts/check.py    公開前の点検
+├── scripts/shots.mjs   画面の画像の作り直しと、全ページの確認用の画像
 └── .github/workflows/check.yml   push のたびに点検を自動で実行
 ```
 
@@ -86,6 +88,8 @@ AI導入でつくるものを、訪問者が操作して確かめられるよう
 
 ## 制作見本とコラム
 
+- 制作見本の写真は画像生成AIで作る。必要な写真・大きさ・生成の指示文は `web/samples/images.json` にある。作って差し替えたら `status` を `done` にする。`placeholder` が残っていると `scripts/check.py` が誤りにする（仮の画像のまま公開しないため）。見本の上部の帯と一覧ページに「写真はAIで作ったイメージ」と書く
+- 制作見本・デモの画面を差し替えたら、`node scripts/shots.mjs` で `assets/img/shots/`（トップや下層ページの端末の枠に入れる画面、一覧の縮小画像）を作り直す。`--review` を付けると全ページをスマホ幅・PC幅で撮り、`shots-review/`（コミットしない）に置く。初回は `npm install --no-save playwright && npx playwright install chromium`
 - 制作見本（`web/samples/`）のお店・価格はすべて架空。各見本の上部の帯と一覧ページに「架空・制作実績ではない」と書く。見本のページは `noindex`（`scripts/check.py` は `web/samples/` の下の見本を検索に出さないページとして扱う）
 - コラムの数字と制度は、公式の資料（省庁・自治体・Google）で確かめたものだけを書き、記事の末尾に出典を載せる。記事ごとに「何年何月何日時点の情報か」を書く
 - 年に一度（白書の新しい版が出る7月ごろ）、コラムの数字と出典を見直す

@@ -6,7 +6,7 @@
 <title>みなと住まい工房（架空）｜ホームページの制作見本｜株式会社O-kun</title>
 <meta name="description" content="株式会社O-kunが作ったホームページの制作見本です。架空のリフォーム会社「みなと住まい工房」のサイトで、対応できる工事・費用の目安・工事の流れ・対応エリア・見積の依頼フォームをまとめています。">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14304f">
 <link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -23,53 +23,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--navy:#14304f;--ink:#1b2430;--sub:#56606d;--line:#dde3ea;--wood:#c8893a;--soft:#f2f5f8}
+:root{--navy:#14304f;--ink:#1b2430;--sub:#56606d;--line:#dde3ea;--wood:#b9762a;--soft:#f2f5f8}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.okun-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 13px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
+img{display:block;max-width:100%;height:auto}
+.okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
 .okun-bar a{color:#9fc0ff;font-weight:700}
-.w{width:min(calc(100% - 40px),1100px);margin:auto}
-header{border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px;color:var(--navy)}
-.logo svg{width:36px;height:36px}
-nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.w{width:min(calc(100% - 40px),1140px);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;color:var(--navy)}
+.logo i{display:block;width:12px;height:28px;background:var(--wood);border-radius:2px}
+nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:500}
 nav a{text-decoration:none;color:var(--sub)}
-.est{padding:11px 18px;border-radius:6px;background:var(--wood);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
-.hero{background:var(--navy);color:#fff}
-.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0}
-.hero .tag{display:inline-block;margin:0 0 16px;padding:4px 12px;border:1px solid rgba(255,255,255,.4);border-radius:99px;font-size:13px}
-.hero h1{margin:0 0 18px;font-size:clamp(28px,3.8vw,44px);word-break:auto-phrase;font-weight:900;line-height:1.4}
-.hero h1 span{color:#f0be7a}
-.hero p{margin:0 0 28px;color:#d4dde8;font-size:17px}
-.hero .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:6px;background:var(--wood);color:#fff;font-weight:700;text-decoration:none}
-.hero .facts{display:grid;gap:12px}
-.hero .facts div{padding:18px 20px;border:1px solid rgba(255,255,255,.22);border-radius:8px}
-.hero .facts b{display:block;font-size:22px;color:#f0be7a}
-.hero .facts span{color:#d4dde8;font-size:14px}
+nav .est{padding:10px 18px;border-radius:6px;background:var(--wood);color:#fff;font-weight:700}
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;background:#3b4a5c}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .w{position:relative;padding:0 0 56px}
+.hero-box{max-width:600px;padding:34px 36px;background:rgba(20,48,79,.9);border-radius:10px}
+.hero-box .tag{margin:0 0 10px;color:#f0c48a;font-size:13px;font-weight:700;letter-spacing:.06em}
+.hero h1{margin:0 0 14px;font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.45;word-break:auto-phrase}
+.hero-box p{margin:0 0 22px;color:#dbe3ed;font-size:16px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--wood);color:#fff;font-weight:700;text-decoration:none}
+.trust{border-bottom:1px solid var(--line)}
+.trust .w{display:grid;grid-template-columns:repeat(3,1fr)}
+.trust div{padding:22px 24px 22px 0}
+.trust div+div{padding-left:24px;border-left:1px solid var(--line)}
+.trust b{display:block;color:var(--navy);font-size:18px}
+.trust span{color:var(--sub);font-size:14px}
 section{padding:80px 0}
 .alt{background:var(--soft)}
 .eh{margin:0 0 6px;color:var(--wood);font-weight:700;font-size:13px;letter-spacing:.12em}
-h2{margin:0 0 34px;font-size:30px;font-weight:900;color:var(--navy)}
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.work{padding:24px 20px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.work svg{width:44px;height:44px;margin-bottom:12px}
-.work h3{margin:0 0 6px;font-size:18px}
+h2{margin:0 0 32px;font-size:30px;font-weight:900;color:var(--navy)}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.work{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.work .ph{aspect-ratio:4/3;background:#dfe5ec}
+.work .ph img{width:100%;height:100%;object-fit:cover}
+.work div{padding:16px 18px 18px}
+.work h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
 .work p{margin:0;color:var(--sub);font-size:14px}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{padding:15px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:15px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
 thead th{background:var(--navy);color:#fff;font-size:13px}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .note{margin:14px 0 0;color:var(--sub);font-size:13px}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
-.flow li{position:relative;padding:22px 18px;border-radius:10px;background:#fff;border:1px solid var(--line);counter-increment:s}
+.flow li{padding:22px 18px;border-radius:10px;background:#fff;border:1px solid var(--line);counter-increment:s}
 .flow li::before{content:"STEP " counter(s);display:block;margin-bottom:6px;color:var(--wood);font-size:12px;font-weight:900;letter-spacing:.08em}
 .flow b{display:block;margin-bottom:4px;color:var(--navy)}
 .flow p{margin:0;color:var(--sub);font-size:14px}
-.area{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:6px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about .ph{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#dfe5ec}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about p{margin:0 0 16px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px;padding:0;list-style:none}
+.chips li{padding:5px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:500}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--navy)}
 details p{margin:0 0 16px;color:var(--sub)}
@@ -77,48 +88,62 @@ form{display:grid;gap:16px;padding:32px;border-radius:12px;background:#fff;borde
 label{display:grid;gap:6px;font-size:14px;font-weight:700}
 input,select,textarea{width:100%;padding:12px 14px;border:1px solid #c9d2dc;border-radius:6px;font:inherit;font-size:16px;background:#fafbfc}
 form button{min-height:54px;border:0;border-radius:6px;background:var(--wood);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-.sent{padding:14px 16px;border-radius:6px;background:var(--soft);color:var(--navy);font-weight:700}
-footer{padding:32px 0 56px;background:var(--navy);color:#c3cfdc;font-size:13px;text-align:center}
-@media(max-width:900px){
+.sent{margin:0;padding:14px 16px;border-radius:6px;background:var(--soft);color:var(--navy);font-weight:700}
+footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;text-align:center}
+@media(max-width:960px){
   .works{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:1fr}
 }
 @media(max-width:780px){
-  nav{display:none}
-  .hero .w,.area{grid-template-columns:1fr;gap:28px;padding:44px 0}
-  .area{padding:0}
+  nav a:not(.est){display:none}
+  .hero{min-height:0;display:block;background:var(--navy)}
+  .hero>img{position:static;height:auto;aspect-ratio:16/10}
+  .hero .w{padding:0}
+  .hero-box{max-width:none;border-radius:0;padding:26px 20px 30px;background:var(--navy)}
+  .trust .w{grid-template-columns:1fr}
+  .trust div,.trust div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .trust div:last-child{border-bottom:0}
+  .works{gap:12px}
+  .work div{padding:12px}
+  .work h3{font-size:15px}
+  .work p{font-size:13px}
+  .about,.qa{grid-template-columns:1fr;gap:28px}
+  .about .ph{aspect-ratio:16/10}
   section{padding:56px 0}
   h2{font-size:25px}
   form{padding:22px}
-  th,td{padding:12px 8px}
+  th,td{padding:12px 10px}
 }
 </style>
 </head>
 <body>
-<div class="okun-bar"><span>これは株式会社O-kunのホームページ制作見本です。会社と内容はすべて架空です。</span><a href="../">制作見本の一覧へ戻る</a></div>
+<div class="okun-bar"><span>株式会社O-kunの制作見本です。会社と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
 
 <header>
   <div class="w">
-    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12" fill="none" stroke="#14304f" stroke-width="3.5" stroke-linejoin="round"/><path d="M11 18v14h18V18" fill="none" stroke="#14304f" stroke-width="3.5"/><rect x="17" y="23" width="6" height="9" fill="#c8893a"/></svg>みなと住まい工房</a>
-    <nav aria-label="メニュー"><a href="#works">工事の内容</a><a href="#price">費用の目安</a><a href="#flow">工事の流れ</a><a href="#area">対応エリア</a></nav>
-    <a class="est" href="#form">無料見積</a>
+    <a class="logo" href="#top"><i aria-hidden="true"></i>みなと住まい工房</a>
+    <nav aria-label="メニュー"><a href="#works">工事の内容</a><a href="#price">費用の目安</a><a href="#flow">工事の流れ</a><a href="#about">私たちについて</a><a class="est" href="#form">無料見積</a></nav>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
+    <img src="img/hero.jpg" alt="リフォームした明るいキッチンとリビング" width="2000" height="1125" fetchpriority="high">
     <div class="w">
-      <div>
-        <p class="tag">徳島市のリフォーム会社（架空の会社）</p>
-        <h1>家の小さな修理から、<br><span>水回りのリフォームまで。</span></h1>
+      <div class="hero-box">
+        <p class="tag">徳島市のリフォーム会社</p>
+        <h1>家の小さな修理から、<br>水回りのリフォームまで。</h1>
         <p>網戸の張り替えのような小さな修理も、お気軽にどうぞ。現地を見てから、費用と工期を書面でお出しします。</p>
         <a class="btn" href="#form">無料で見積を頼む</a>
       </div>
-      <div class="facts">
-        <div><b>見積は無料</b><span>現地を見てから、内訳つきの見積書をお出しします</span></div>
-        <div><b>小さな修理も1件から</b><span>ドアの調整・網戸・水漏れなど</span></div>
-        <div><b>工事の後も同じ担当</b><span>困ったときの連絡先がひとつで済みます</span></div>
-      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="w">
+      <div><b>見積は無料</b><span>現地を見てから、内訳つきの見積書をお出しします</span></div>
+      <div><b>小さな修理も1件から</b><span>ドアの調整・網戸・水漏れなど</span></div>
+      <div><b>工事の後も同じ担当</b><span>困ったときの連絡先がひとつで済みます</span></div>
     </div>
   </div>
 
@@ -127,10 +152,10 @@ footer{padding:32px 0 56px;background:var(--navy);color:#c3cfdc;font-size:13px;t
       <p class="eh">WORKS</p>
       <h2 id="w">対応できる工事</h2>
       <div class="works">
-        <div class="work"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 30h24v6H10zM14 30V16a8 8 0 0116 0v14" fill="none" stroke="#14304f" stroke-width="2.6"/><circle cx="22" cy="12" r="2" fill="#c8893a"/></svg><h3>水回り</h3><p>トイレ・浴室・キッチン・洗面台の交換</p></div>
-        <div class="work"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 22L22 8l16 14M10 20v16h24V20" fill="none" stroke="#14304f" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 22h32" stroke="#c8893a" stroke-width="2.6"/></svg><h3>外壁・屋根</h3><p>塗り替え・雨漏りの点検と補修</p></div>
-        <div class="work"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="8" width="28" height="28" fill="none" stroke="#14304f" stroke-width="2.6"/><path d="M8 22h28M22 8v28" stroke="#c8893a" stroke-width="2.6"/></svg><h3>内装</h3><p>壁紙・床の張り替え、和室から洋室へ</p></div>
-        <div class="work"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 32l14-14M24 12l8 8-4 4-8-8z" fill="none" stroke="#14304f" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="32" r="3" fill="#c8893a"/></svg><h3>小さな修理</h3><p>ドアの調整・網戸・水漏れ・手すりの取り付け</p></div>
+        <article class="work"><div class="ph"><img src="img/work-water.jpg" alt="交換した洗面台" width="1200" height="900" loading="lazy"></div><div><h3>水回り</h3><p>トイレ・浴室・キッチン・洗面台の交換</p></div></article>
+        <article class="work"><div class="ph"><img src="img/work-exterior.jpg" alt="外壁を塗り替えた木造の家" width="1200" height="900" loading="lazy"></div><div><h3>外壁・屋根</h3><p>塗り替え・雨漏りの点検と補修</p></div></article>
+        <article class="work"><div class="ph"><img src="img/work-interior.jpg" alt="和室から洋室にした部屋" width="1200" height="900" loading="lazy"></div><div><h3>内装</h3><p>壁紙・床の張り替え、和室から洋室へ</p></div></article>
+        <article class="work"><div class="ph"><img src="img/work-repair.jpg" alt="ドアの金具を調整する職人の手元" width="1200" height="900" loading="lazy"></div><div><h3>小さな修理</h3><p>ドアの調整・網戸・水漏れ・手すり</p></div></article>
       </div>
     </div>
   </section>
@@ -143,7 +168,7 @@ footer{padding:32px 0 56px;background:var(--navy);color:#c3cfdc;font-size:13px;t
         <table>
           <thead><tr><th>工事</th><th>内容</th><th style="text-align:right">目安（税込）</th></tr></thead>
           <tbody>
-            <tr><td>トイレの交換</td><td>便器・便座の交換、床の張り替えは別</td><td class="n">160,000円〜</td></tr>
+            <tr><td>トイレの交換</td><td>便器・便座の交換（床の張り替えは別）</td><td class="n">160,000円〜</td></tr>
             <tr><td>洗面台の交換</td><td>幅75cmまで</td><td class="n">120,000円〜</td></tr>
             <tr><td>壁紙の張り替え</td><td>6畳の部屋の壁と天井</td><td class="n">60,000円〜</td></tr>
             <tr><td>網戸の張り替え</td><td>1枚</td><td class="n">3,500円〜</td></tr>
@@ -168,33 +193,39 @@ footer{padding:32px 0 56px;background:var(--navy);color:#c3cfdc;font-size:13px;t
     </div>
   </section>
 
-  <section class="alt" id="area" aria-labelledby="ar">
-    <div class="w area">
+  <section class="alt" id="about" aria-labelledby="ab">
+    <div class="w about">
+      <div class="ph"><img src="img/craftsman.jpg" alt="工具を持って現場に立つ職人の後ろ姿" width="1200" height="1500" loading="lazy"></div>
       <div>
-        <p class="eh">AREA</p>
-        <h2 id="ar">対応エリア</h2>
+        <p class="eh">ABOUT</p>
+        <h2 id="ab">地元の家を、長く見守る</h2>
+        <p>大工と設備の職人が、ご相談から工事の後まで同じ顔ぶれで担当します。小さな修理でうかがった家から、次の相談をいただくことも少なくありません（架空の会社の紹介文です）。</p>
+        <p>対応している地域は次のとおりです。ほかの地域もご相談ください。</p>
         <ul class="chips"><li>徳島市</li><li>鳴門市</li><li>小松島市</li><li>阿南市</li><li>藍住町</li><li>北島町</li><li>松茂町</li></ul>
-        <p class="note">上記以外の地域も、ご相談ください。</p>
-      </div>
-      <div>
-        <details><summary>見積を頼んだら、必ず契約しないといけませんか？</summary><p>いいえ。見積書を見てからご判断ください。お断りいただいても費用はかかりません。</p></details>
-        <details><summary>工事中も家にいて大丈夫ですか？</summary><p>ほとんどの工事は、住みながらできます。水回りが使えない時間は前もってお伝えします。</p></details>
-        <details><summary>支払いはいつですか？</summary><p>工事が終わり、仕上がりを確かめていただいた後にお願いしています。</p></details>
       </div>
     </div>
   </section>
 
   <section id="form" aria-labelledby="fo">
-    <div class="w" style="max-width:720px">
-      <p class="eh">CONTACT</p>
-      <h2 id="fo">無料見積のご依頼</h2>
-      <form id="estForm">
-        <label>お名前<input type="text" autocomplete="off" placeholder="例: 徳島 太郎"></label>
-        <label>ご相談の内容<select><option>水回り</option><option>外壁・屋根</option><option>内装</option><option>小さな修理</option><option>その他</option></select></label>
-        <label>くわしい内容<textarea rows="4" placeholder="例: トイレの水が止まりにくい。交換も考えている"></textarea></label>
-        <button type="submit">見積を依頼する</button>
-        <p class="sent" id="sent" hidden>制作見本のため、送信はされません。実際の制作では、届いた内容がメールで届き、自動で受付の返信が送られるように作ります。</p>
-      </form>
+    <div class="w qa">
+      <div>
+        <p class="eh">FAQ</p>
+        <h2>よくある質問</h2>
+        <details><summary>見積を頼んだら、必ず契約しないといけませんか？</summary><p>いいえ。見積書を見てからご判断ください。お断りいただいても費用はかかりません。</p></details>
+        <details><summary>工事中も家にいて大丈夫ですか？</summary><p>ほとんどの工事は、住みながらできます。水回りが使えない時間は前もってお伝えします。</p></details>
+        <details><summary>支払いはいつですか？</summary><p>工事が終わり、仕上がりを確かめていただいた後にお願いしています。</p></details>
+      </div>
+      <div>
+        <p class="eh">CONTACT</p>
+        <h2 id="fo">無料見積のご依頼</h2>
+        <form id="estForm">
+          <label>お名前<input type="text" autocomplete="off" placeholder="例: 徳島 太郎"></label>
+          <label>ご相談の内容<select><option>水回り</option><option>外壁・屋根</option><option>内装</option><option>小さな修理</option><option>その他</option></select></label>
+          <label>くわしい内容<textarea rows="4" placeholder="例: トイレの水が止まりにくい。交換も考えている"></textarea></label>
+          <button type="submit">見積を依頼する</button>
+          <p class="sent" id="sent" hidden>制作見本のため、送信はされません。実際の制作では、届いた内容がメールで届き、自動で受付の返信が送られるように作ります。</p>
+        </form>
+      </div>
     </div>
   </section>
 </main>

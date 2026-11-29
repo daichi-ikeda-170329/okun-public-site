@@ -266,6 +266,18 @@ def main():
             if size > 300_000:
                 warn(os.path.relpath(os.path.join(d, f), ROOT), f"{size // 1000}KB ある（300KB 以下が目安）")
 
+    # 制作見本の写真（web/samples/images.json）。仮の画像が残っていたら公開しない
+    manifest = os.path.join(ROOT, "web", "samples", "images.json")
+    if os.path.exists(manifest):
+        with open(manifest, encoding="utf-8") as f:
+            imgs = json.load(f).get("images", [])
+        for im in imgs:
+            p = os.path.join(ROOT, "web", "samples", im["file"])
+            if not os.path.exists(p):
+                err("web/samples/images.json", f"写真がない: {im['file']}")
+            elif im.get("status") != "done":
+                err("web/samples/images.json", f"制作見本の写真がまだ仮の画像: {im['file']}（作って差し替え、status を done にする）")
+
     # サイトマップ
     with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as f:
         sm = set(re.findall(r"<loc>(.*?)</loc>", f.read()))
