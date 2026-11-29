@@ -500,3 +500,10 @@ ol.timeline{margin:0;padding:0;list-style:none}
   .timeline.five{grid-template-columns:1fr}
   .timeline.five .tl,.timeline.five .tl+.tl{min-height:auto;padding:24px 0;border-left:0;border-top:0;border-bottom:1px solid var(--line)}
 }
+
+/* スマホのメニューにだけ出す「お問い合わせ」 */
+.gnav-contact{display:none}
+@media(max-width:780px){
+  .gnav.open .gnav-contact{display:block;margin-top:14px;padding:14px 0;border:0;border-radius:7px;background:var(--navy);color:#fff;text-align:center}
+  .gnav.open .gnav-contact::after{display:none}
+}

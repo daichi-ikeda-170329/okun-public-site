@@ -9,6 +9,8 @@
 - サイト内のリンク・画像・CSS・JS の参照先が存在するか（#付きのリンクは、移動先のページにその id があるか）
 - sitemap.xml に、公開ページがすべて載っていて、余計な URL が無いか
 - 電話番号・パスワードらしき文字列、DESIGN.md で禁じている言葉が無いか
+- サイトの完成度: ファビコンの指定、title と説明文がページごとに違うか、画像の alt と大きさの指定、
+  新しいタブで開くリンクの rel="noopener"、og:image の画像があるか、トップの会社情報（Organization・WebSite）、ファイルの重さ
 """
 import json
 import os
@@ -45,6 +47,9 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.links = []  # (tag, attr, value)
+        self.imgs = []  # 属性の dict
+        self.blank_links = []  # target="_blank" の a の属性
+        self.icons = set()
         self.meta = {}
         self.canonical = None
         self.h1 = 0
@@ -69,6 +74,12 @@ class Page(HTMLParser):
             key = a.get("name") or a.get("property")
             if key:
                 self.meta[key] = a.get("content", "")
+        if tag == "img":
+            self.imgs.append(a)
+        if tag == "a" and a.get("target") == "_blank":
+            self.blank_links.append(a)
+        if tag == "link" and a.get("rel") in ("icon", "apple-touch-icon"):
+            self.icons.add(a.get("rel"))
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a.get("href")
         if tag == "script" and a.get("type") == "application/ld+json":
@@ -205,6 +216,48 @@ def main():
                 continue
             if frag and target in pages and frag not in pages[target].ids:
                 err(rel, f"移動先に id「{frag}」がない: {href}")
+
+    # サイトの完成度
+    seen_titles, seen_descs = {}, {}
+    for rel, p in pages.items():
+        for need in ("icon", "apple-touch-icon"):
+            if need not in p.icons:
+                err(rel, f'<link rel="{need}"> がない（検索結果やホーム画面のアイコンになる）')
+        for img in p.imgs:
+            if not img.get("alt"):
+                err(rel, f"画像に alt がない: {img.get('src', '')[:60]}")
+            if not (img.get("width") and img.get("height")):
+                err(rel, f"画像に width・height がない（表示がずれる）: {img.get('src', '')[:60]}")
+        for a in p.blank_links:
+            if "noopener" not in (a.get("rel") or ""):
+                err(rel, f'新しいタブで開くリンクに rel="noopener" がない: {a.get("href")}')
+        size = len(p.text.encode("utf-8"))
+        if size > 100_000:
+            warn(rel, f"HTML が {size // 1000}KB ある（100KB 以下が目安。画像を埋め込んでいないか）")
+        if rel in NOINDEX:
+            continue
+        t, d = p.title.strip(), p.meta.get("description", "")
+        if t in seen_titles:
+            err(rel, f"<title> が {seen_titles[t]} と同じ")
+        seen_titles.setdefault(t, rel)
+        if d in seen_descs:
+            err(rel, f"meta description が {seen_descs[d]} と同じ")
+        seen_descs.setdefault(d, rel)
+        og = p.meta.get("og:image", "")
+        if og.startswith(BASE) and not os.path.exists(os.path.join(ROOT, og[len(BASE):])):
+            err(rel, f"og:image の画像がない: {og}")
+    top_types = set()
+    for block in pages.get("index.html", Page()).ld_blocks:
+        for node in json.loads(block).get("@graph", []):
+            top_types.add(node.get("@type"))
+    for need in ("Organization", "WebSite"):
+        if need not in top_types:
+            err("index.html", f"構造化データに {need} がない")
+    for d, _, files in os.walk(os.path.join(ROOT, "assets")):
+        for f in files:
+            size = os.path.getsize(os.path.join(d, f))
+            if size > 300_000:
+                warn(os.path.relpath(os.path.join(d, f), ROOT), f"{size // 1000}KB ある（300KB 以下が目安）")
 
     # サイトマップ
     with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as f:
