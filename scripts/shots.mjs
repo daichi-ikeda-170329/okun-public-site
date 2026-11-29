@@ -18,15 +18,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'assets/img/shots');
 const REVIEW = path.join(ROOT, 'shots-review');
 const PORT = 8790;
-const B = `http://localhost:${PORT}/ohkun/`;
+const HOST = '127.0.0.1';
+const B = `http://${HOST}:${PORT}/ohkun/`;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!p.startsWith('/ohkun/')) { res.writeHead(404); return res.end(); }
-  p = path.join(ROOT, p.slice('/ohkun/'.length));
+  const relative = p.slice('/ohkun/'.length);
+  if (relative.split(/[\\/]/).some(part => part.startsWith('.'))) { res.writeHead(404); return res.end(); }
+  p = path.join(ROOT, relative);
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
-  if (!p.startsWith(ROOT) || !fs.existsSync(p)) { res.writeHead(404); return res.end('not found'); }
+  if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p)) { res.writeHead(404); return res.end('not found'); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
@@ -55,7 +58,7 @@ async function settle(p) {
 async function main() {
   const review = process.argv.includes('--review');
   fs.mkdirSync(OUT, { recursive: true });
-  await new Promise(r => server.listen(PORT, r));
+  await new Promise(r => server.listen(PORT, HOST, r));
   const br = await chromium.launch();
   const hide = '.okun-bar,header,.m-cta{display:none!important}';
 
@@ -104,7 +107,7 @@ async function main() {
     fs.mkdirSync(REVIEW, { recursive: true });
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     const urls = [...sm.matchAll(/<loc>https:\/\/ohkun1121-del\.github\.io\/ohkun\/(.*?)<\/loc>/g)].map(m => m[1]);
-    urls.push('web/samples/cafe/', 'web/samples/salon/', 'web/samples/reform/');
+    urls.push('web/samples/cafe/', 'web/samples/salon/', 'web/samples/reform/', '404.html');
     for (const [w, tag] of [[1280, 'pc'], [375, 'sp']]) {
       const ctx = await br.newContext({ viewport: { width: w, height: 900 } });
       for (const u of urls) {
