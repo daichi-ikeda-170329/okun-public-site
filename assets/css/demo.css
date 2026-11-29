@@ -70,9 +70,9 @@
 .site-mock{position:relative;min-height:600px;background:#f6f4ef;overflow:hidden}
 .site-mock .sm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#fff;border-bottom:1px solid #e6e1d8}
 .site-mock .sm-name{margin:0;font-size:16px;font-weight:700;letter-spacing:.04em;color:#2e4a3f}
-.site-mock .sm-nav{display:flex;gap:18px;color:#6b7a72;font-size:13px}
+.site-mock .sm-nav{display:flex;gap:18px;color:#56645c;font-size:13px}
 .site-mock .sm-hero{padding:46px 28px 0;max-width:430px}
-.site-mock .sm-hero p{margin:0 0 6px;color:#6b7a72;font-size:13px}
+.site-mock .sm-hero p{margin:0 0 6px;color:#56645c;font-size:13px}
 .site-mock .sm-hero h3{margin:0 0 14px;color:#2e4a3f;font-size:26px;line-height:1.5}
 .site-mock .sm-hours{margin-top:20px;font-size:13px;color:#4f5d56;line-height:1.9}
 .chat{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;width:min(380px,calc(100% - 40px));height:540px;border:1px solid #cbd6e4;border-radius:10px;background:#fff;box-shadow:0 12px 30px rgba(21,34,56,.12)}

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こもれび食堂（架空）｜ホームページの制作見本｜株式会社O-kun</title>
+<meta name="description" content="株式会社O-kunが作ったホームページの制作見本です。架空の定食屋「こもれび食堂」のサイトで、お品書き・営業時間・アクセス・予約の案内をスマートフォンでも見やすくまとめています。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "こもれび食堂（制作見本・架空のお店）",
+  "description": "株式会社O-kunの制作見本のための架空のお店です。",
+  "servesCuisine": "定食",
+  "address": {"@type": "PostalAddress", "addressRegion": "徳島県", "addressLocality": "徳島市", "addressCountry": "JP"},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "15:00"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f7f3ec;--paper:#fffdf9;--ink:#2b2a26;--green:#2f4a3a;--terra:#b65a37;--sub:#5f5b52;--line:#e2d9ca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.okun-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 13px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
+.okun-bar a{color:#9fc0ff;font-weight:700}
+.w{width:min(calc(100% - 40px),1040px);margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--green);text-decoration:none;letter-spacing:.08em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--terra)}
+.hero{padding:64px 0 72px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{margin:0 0 14px;color:var(--terra);font-size:14px;font-weight:700;letter-spacing:.06em}
+h1{margin:0 0 20px;color:var(--green);font-size:clamp(32px,4.2vw,48px);word-break:auto-phrase;line-height:1.35;letter-spacing:.02em}
+.lead{margin:0 0 28px;color:var(--sub);font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;border:2px solid var(--green);font-weight:700;text-decoration:none}
+.b.fill{background:var(--green);color:#fff}
+.b.line{color:var(--green)}
+.art{padding:28px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.art svg{display:block;width:100%;height:auto}
+.news{background:var(--green);color:#fff}
+.news .w{display:flex;flex-wrap:wrap;gap:6px 18px;padding:16px 0;font-size:15px}
+.news b{color:#f3c9a8}
+section{padding:72px 0}
+h2{margin:0 0 8px;color:var(--green);font-size:30px;letter-spacing:.04em}
+.h2s{margin:0 0 36px;color:var(--sub)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.points div{padding:26px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.points b{display:block;margin-bottom:8px;color:var(--terra);font-size:18px}
+.points p{margin:0;color:var(--sub);font-size:15px}
+.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px}
+.item{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item span{flex:1}
+.item small{display:block;color:var(--sub);font-size:13px}
+.item b{font-variant-numeric:tabular-nums;color:var(--terra);font-size:18px;white-space:nowrap}
+.note{margin:18px 0 0;color:var(--sub);font-size:13px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:34%;color:var(--sub);font-weight:500}
+.map{display:grid;place-items:center;min-height:260px;border-radius:18px;border:2px dashed #cdbfa8;background:repeating-linear-gradient(45deg,#f1eadf 0 12px,#f7f3ec 12px 24px);color:var(--sub);font-size:14px;text-align:center;padding:20px}
+.reserve{text-align:center;background:var(--green);color:#fff}
+.reserve h2{color:#fff}
+.reserve p{margin:0 auto 26px;max-width:560px;color:#dfe8e1}
+.reserve .b{border-color:#fff;background:#fff;color:var(--green)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--green)}
+details p{margin:0 0 14px;color:var(--sub)}
+footer{padding:36px 0 60px;color:var(--sub);font-size:13px;text-align:center}
+@media(max-width:780px){
+  nav{display:none}
+  .hero{padding:36px 0 48px}
+  .hero .w,.info,.menu-grid{grid-template-columns:1fr;gap:28px}
+  .points{grid-template-columns:1fr}
+  section{padding:52px 0}
+  h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="okun-bar"><span>これは株式会社O-kunのホームページ制作見本です。お店と内容はすべて架空です。</span><a href="../">制作見本の一覧へ戻る</a></div>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2f4a3a"/><path d="M11 23c3-7 15-7 18 0" stroke="#f3c9a8" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="15" cy="15" r="2" fill="#f3c9a8"/><circle cx="25" cy="15" r="2" fill="#f3c9a8"/></svg>こもれび食堂</a>
+    <nav aria-label="メニュー"><a href="#menu">お品書き</a><a href="#info">営業時間・アクセス</a><a href="#faq">よくある質問</a><a href="#reserve">ご予約</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="w">
+      <div>
+        <p class="kicker">徳島市の小さな定食屋（架空のお店）</p>
+        <h1>毎日の、<br><span style="white-space:nowrap">ちょうどいいごはん。</span></h1>
+        <p class="lead">県内の野菜と、毎朝とるだしでつくる日替わりの定食。おひとりでも、お子さま連れでも、気軽にお立ち寄りください。</p>
+        <div class="btns"><a class="b fill" href="#menu">お品書きを見る</a><a class="b line" href="#reserve">席を予約する</a></div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 420 300" role="img" aria-label="定食のお盆のイラスト">
+          <rect x="20" y="40" width="380" height="230" rx="22" fill="#efe3cf"/>
+          <rect x="34" y="54" width="352" height="202" rx="16" fill="none" stroke="#d5c3a5" stroke-width="2"/>
+          <ellipse cx="120" cy="190" rx="62" ry="46" fill="#fffdf9" stroke="#2f4a3a" stroke-width="3"/>
+          <path d="M72 180c18-22 78-22 96 0" stroke="#e8dcc6" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="300" cy="190" rx="58" ry="44" fill="#b65a37"/>
+          <ellipse cx="300" cy="182" rx="46" ry="30" fill="#d7845f"/>
+          <path d="M282 176h36M290 188h20" stroke="#f3c9a8" stroke-width="4" stroke-linecap="round"/>
+          <rect x="150" y="76" width="140" height="70" rx="35" fill="#fffdf9" stroke="#2f4a3a" stroke-width="3"/>
+          <path d="M170 112c14-10 22 10 36 0s22 10 36 0 20 8 30 0" stroke="#2f4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M60 86l60 34M70 76l60 34" stroke="#2f4a3a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="352" cy="92" r="20" fill="#2f4a3a"/>
+          <path d="M343 92h18M352 83v18" stroke="#f3c9a8" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="news" aria-label="お知らせ">
+    <div class="w"><b>お知らせ</b><span>12月の日替わりは「ぶり大根」。年末年始のお休みは12月30日〜1月3日です。</span></div>
+  </div>
+
+  <section aria-labelledby="pt">
+    <div class="w">
+      <h2 id="pt">こもれび食堂のこと</h2>
+      <p class="h2s">はじめての方に知っておいてほしい、3つのこと。</p>
+      <div class="points">
+        <div><b>野菜は県内の農家さんから</b><p>季節の野菜を、近くの農家さんから仕入れています。</p></div>
+        <div><b>だしは毎朝とります</b><p>みそ汁も煮物も、朝にとっただしでつくります。</p></div>
+        <div><b>おひとりでも入りやすく</b><p>カウンター8席とテーブル3卓。お子さまの椅子もあります。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="mt">
+    <div class="w">
+      <h2 id="mt">お品書き</h2>
+      <p class="h2s">定食には、ごはん・みそ汁・小鉢が付きます。ごはんの大盛りは無料です。</p>
+      <div class="menu-grid">
+        <p class="item"><span>日替わり定食<small>その日の仕入れで決まる主菜</small></span><b>900円</b></p>
+        <p class="item"><span>焼き魚定食<small>季節の魚を炭火で</small></span><b>1,000円</b></p>
+        <p class="item"><span>鶏の唐揚げ定食<small>しょうが醤油の下味</small></span><b>950円</b></p>
+        <p class="item"><span>野菜たっぷり定食<small>肉・魚を使わない日替わり</small></span><b>900円</b></p>
+        <p class="item"><span>こども定食<small>小学生まで</small></span><b>600円</b></p>
+        <p class="item"><span>おやつセット<small>14時から。季節の甘味と飲み物</small></span><b>600円</b></p>
+      </div>
+      <p class="note">価格はすべて税込です（制作見本のための架空の価格です）。</p>
+    </div>
+  </section>
+
+  <section id="info" aria-labelledby="it">
+    <div class="w">
+      <h2 id="it">営業時間・アクセス</h2>
+      <p class="h2s">お車の方は、お店の前の駐車場（3台）をお使いください。</p>
+      <div class="info">
+        <table>
+          <tr><th>営業時間</th><td>11:00〜15:00（ラストオーダー14:30）</td></tr>
+          <tr><th>定休日</th><td>水曜日・日曜日</td></tr>
+          <tr><th>住所</th><td>徳島県徳島市〇〇町1-2（架空）</td></tr>
+          <tr><th>駐車場</th><td>3台（満車のときは近くのコインパーキングへ）</td></tr>
+          <tr><th>お支払い</th><td>現金・QRコード決済</td></tr>
+        </table>
+        <div class="map">地図<br>（実際の制作では、Googleマップを埋め込みます）</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="faq" aria-labelledby="ft">
+    <div class="w">
+      <h2 id="ft">よくある質問</h2>
+      <details><summary>持ち帰りはできますか？</summary><p>日替わり定食と唐揚げは、お弁当にしてお持ち帰りいただけます。前日までのご予約がおすすめです。</p></details>
+      <details><summary>子ども連れでも大丈夫ですか？</summary><p>はい。お子さまの椅子と取り皿をご用意しています。</p></details>
+      <details><summary>貸し切りはできますか？</summary><p>定休日の夜に限り、10名さまから承ります。ご相談ください。</p></details>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="rt">
+    <div class="w">
+      <h2 id="rt">ご予約</h2>
+      <p>お席の予約は、お電話かInstagramのメッセージで承ります。架空のお店のため、番号とアカウントは載せていません。</p>
+      <a class="b" href="#top">ページの先頭へ</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>こもれび食堂（架空のお店）｜制作見本: 株式会社O-kun</p>
+</footer>
+</body>
+</html>

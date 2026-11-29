@@ -23,6 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://ohkun1121-del.github.io/ohkun/"
 BASE_PATH = "/ohkun/"
 NOINDEX = {"404.html"}
+# 制作見本（架空のお店のサイト）は検索に出さない。一覧ページ web/samples/index.html は出す
+NOINDEX_PREFIX = ("web/samples/",)
+NOINDEX_EXCEPT = {"web/samples/index.html"}
+
+
+def is_noindex(rel):
+    return rel in NOINDEX or (rel.startswith(NOINDEX_PREFIX) and rel not in NOINDEX_EXCEPT)
 BANNED_WORDS = ["革新的", "シームレス", "次世代", "圧倒的", "画期的", "最先端", "を実現します", "ワンストップ"]
 SENSITIVE = [
     (re.compile(r"0\d{1,4}-\d{1,4}-\d{3,4}"), "電話番号らしき文字列"),
@@ -180,7 +187,7 @@ def main():
             if pat.search(p.text):
                 err(rel, f"{label}がある")
 
-        if rel in NOINDEX:
+        if is_noindex(rel):
             if "noindex" not in p.meta.get("robots", ""):
                 err(rel, "noindex がない")
         else:
@@ -234,7 +241,7 @@ def main():
         size = len(p.text.encode("utf-8"))
         if size > 100_000:
             warn(rel, f"HTML が {size // 1000}KB ある（100KB 以下が目安。画像を埋め込んでいないか）")
-        if rel in NOINDEX:
+        if is_noindex(rel):
             continue
         t, d = p.title.strip(), p.meta.get("description", "")
         if t in seen_titles:
@@ -262,7 +269,7 @@ def main():
     # サイトマップ
     with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as f:
         sm = set(re.findall(r"<loc>(.*?)</loc>", f.read()))
-    expected = {page_url(r) for r in pages if r not in NOINDEX}
+    expected = {page_url(r) for r in pages if not is_noindex(r)}
     for u in sorted(expected - sm):
         err("sitemap.xml", f"載っていないページ: {u}")
     for u in sorted(sm - expected):

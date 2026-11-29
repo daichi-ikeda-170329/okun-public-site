@@ -118,7 +118,7 @@
     var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="直近4週間の販売数（灰色）と、来週の予測（青）と予測の幅">';
     [0, 50, 100, 150].forEach(function (v) {
       s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d6dce3" stroke-width="1"/>';
-      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="#8993a0">' + v + '</text>';
+      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="#636e7c">' + v + '</text>';
     });
     past.forEach(function (x, i) {
       var cx = L + bw * i;
@@ -126,7 +126,7 @@
       if (x.d === 0) s += '<text x="' + (cx + bw * 3) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="#596779">' + (x.w === 7 ? '先週' : (8 - x.w) + '週前') + '</text>';
     });
     var off = past.length + 2;
-    s += '<line x1="' + (L + bw * (off - 1)) + '" x2="' + (L + bw * (off - 1)) + '" y1="' + T + '" y2="' + y(0) + '" stroke="#8993a0" stroke-dasharray="3 4"/>';
+    s += '<line x1="' + (L + bw * (off - 1)) + '" x2="' + (L + bw * (off - 1)) + '" y1="' + T + '" y2="' + y(0) + '" stroke="#636e7c" stroke-dasharray="3 4"/>';
     rows.forEach(function (r, i) {
       var cx = L + bw * (off + i);
       s += '<rect x="' + (cx + bw * 0.18) + '" y="' + y(r.p) + '" width="' + (bw * 0.64) + '" height="' + (y(0) - y(r.p)) + '" fill="#245fca"><title>来週' + WD[r.d] + '曜の予測: ' + Math.round(r.p) + '食（' + Math.round(r.lo) + '〜' + Math.round(r.hi) + '）</title></rect>';
