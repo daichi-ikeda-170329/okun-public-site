@@ -11,6 +11,8 @@ GitHub Pages で公開する静的サイト。ビルドは不要で、ファイ�
 | `/ohkun/` | `index.html` | トップ（事業内容・進め方・会社概要・お問い合わせフォーム） |
 | `/ohkun/web/` | `web/index.html` | ホームページ制作・運用（料金・進め方・よくある質問） |
 | `/ohkun/ai/` | `ai/index.html` | AI導入支援・AIコンサルティング・AI研修 |
+| `/ohkun/ai/demo/` | `ai/demo/index.html` | AIのデモの一覧（7つ）と、デモの前提（架空・何を本当に動かしているか） |
+| `/ohkun/ai/demo/<名前>/` | `ai/demo/<名前>/index.html` | 各デモ。`order`（注文書の読み取り）・`estimate`（見積書の下書き）・`chat`（AIチャット）・`phone`（AI電話受付）・`search`（社内マニュアルの検索）・`forecast`（仕込み数の予測）・`training`（AI研修の教材） |
 | `/ohkun/ai/subsidy/` | `ai/subsidy/index.html` | 徳島県「学生起業家AI等導入枠」の補助金を使った AI 導入 |
 | `/ohkun/company/` | `company/index.html` | 会社概要 |
 | `/ohkun/faq/` | `faq/index.html` | よくある質問（FAQPage の構造化データ付き） |
@@ -26,8 +28,11 @@ GitHub Pages で公開する静的サイト。ビルドは不要で、ファイ�
 ├── index.html, 404.html, web/ ai/ company/ faq/ privacy/   各ページ
 ├── assets/
 │   ├── css/style.css   全ページ共通のスタイル
+│   ├── css/demo.css    AIのデモ（ai/demo/ 以下）だけで使うスタイル
 │   ├── js/main.js      スマホのメニューとお問い合わせフォームの送信
-│   └── img/            ロゴ（webp）・ファビコン・アプリ用アイコン
+│   ├── js/demo/        AIのデモの動き（デモごとに 1 ファイル）
+│   ├── img/            ロゴ（webp）・ファビコン・アプリ用アイコン
+│   └── img/demo/       デモで使う架空の注文書の画像
 ├── og.jpg              SNS で共有したときの画像（1200×630）
 ├── o-kun-logo.png      構造化データ・Google に渡すロゴ
 ├── sitemap.xml         検索エンジン向けのページ一覧
@@ -60,6 +65,19 @@ mkdir -p /tmp/site && ln -sfn "$PWD" /tmp/site/ohkun && (cd /tmp/site && python3
 ```
 
 ブラウザで http://localhost:8000/ohkun/ を開く。
+
+## AIのデモ（`ai/demo/`）
+
+AI導入でつくるものを、訪問者が操作して確かめられるようにした見本。嘘にならないよう、次を守る。
+
+- 会社名・データはすべて架空にし、ページ上部の「このデモについて」に「O-kunの導入実績ではない」と書く
+- 本物のAI・電話回線・外部のサービスにはつながない（入力が外部に送られない。API キーも不要）。何を再現し、何をブラウザで実際に計算しているかを各ページに書く
+  - 用意した結果の再現: `order`・`chat`・`phone`（`chat`・`phone` は架空の「あおば歯科クリニック」）
+  - ブラウザ内の決まった手順で実際に動く（AI は使わない）: `estimate`・`search`・`forecast`
+  - 研修の教材の見本（答えは説明用の例文）: `training`
+- 料金はデモに書かない（AI 導入の料金は個別見積のため）
+- 電話番号の形の文字列を書かない（`scripts/check.py` が止める）。架空の医院の番号も「表示していません」と書く
+- デモを足したら、一覧（`ai/demo/index.html`）・各デモの「ほかのデモ」・`sitemap.xml`・`llms.txt` をそろえる
 
 ## 検索（SEO）と AI 検索（AIO）の設定
 

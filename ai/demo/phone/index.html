@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI電話受付のデモ（用件の聞き取りと要約）｜株式会社O-kun</title>
+<meta name="description" content="診療中や時間外の電話をAIが受け、用件を聞き取って要約し、スタッフに渡すAI電話受付のデモです。架空の歯科医院への4つの電話で、予約・変更・急な痛み・問い合わせのやり取りと、スタッフが見る受付の記録を確かめられます。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="株式会社O-kun">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ohkun1121-del.github.io/ohkun/ai/demo/phone/">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="../../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="alternate" type="text/plain" href="../../../llms.txt" title="AI向けの会社案内（llms.txt）">
+<meta property="og:url" content="https://ohkun1121-del.github.io/ohkun/ai/demo/phone/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="株式会社O-kun">
+<meta property="og:title" content="AI電話受付のデモ（用件の聞き取りと要約）｜株式会社O-kun">
+<meta property="og:description" content="診療中や時間外の電話をAIが受け、用件を聞き取って要約し、スタッフに渡すAI電話受付のデモです。架空の歯科医院への4つの電話で、予約・変更・急な痛み・問い合わせのやり取りと、スタッフが見る受付の記録を確かめられます。">
+<meta property="og:image" content="https://ohkun1121-del.github.io/ohkun/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="株式会社O-kun｜できる、どうやろう。">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ohkun1121-del.github.io/ohkun/#organization",
+      "name": "株式会社O-kun",
+      "url": "https://ohkun1121-del.github.io/ohkun/",
+      "logo": "https://ohkun1121-del.github.io/ohkun/o-kun-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/ohkun1121/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ohkun1121-del.github.io/ohkun/ai/demo/phone/#webpage",
+      "url": "https://ohkun1121-del.github.io/ohkun/ai/demo/phone/",
+      "name": "AI電話受付のデモ（用件の聞き取りと要約）｜株式会社O-kun",
+      "description": "診療中や時間外の電話をAIが受け、用件を聞き取って要約し、スタッフに渡すAI電話受付のデモです。架空の歯科医院への4つの電話で、予約・変更・急な痛み・問い合わせのやり取りと、スタッフが見る受付の記録を確かめられます。",
+      "isPartOf": {
+        "@id": "https://ohkun1121-del.github.io/#website"
+      },
+      "about": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "inLanguage": "ja",
+      "dateModified": "2026-11-29",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ohkun1121-del.github.io/ohkun/og.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://ohkun1121-del.github.io/ohkun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI活用支援",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AIのデモ",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "AI電話受付",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/phone/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="stylesheet" href="../../../assets/css/demo.css">
+<script src="../../../assets/js/main.js" defer></script>
+<script src="../../../assets/js/demo/phone.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+      <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" decoding="async"></span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="../../../web/">ホームページ制作</a>
+      <a href="../../../ai/" aria-current="page">AI活用支援</a>
+      <a href="../../../company/">会社概要</a>
+      <a href="../../../faq/">よくある質問</a>
+      <a class="gnav-contact" href="../../../#contact">お問い合わせ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igHead" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igHead)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg>
+      </a>
+      <a class="nav-cta" href="../../../#contact">無料相談</a>
+      <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs" aria-label="パンくずリスト">
+        <li><a href="../../../">トップ</a></li><li><a href="../../../ai/">AI活用支援</a></li><li><a href="../../../ai/demo/">AIのデモ</a></li><li aria-current="page">AI電話受付</li>
+      </ol>
+      <p class="eyebrow">デモ 04　AI電話受付</p>
+      <h1>電話の用件を聞き取り、<br><em>要約してスタッフに渡す。</em></h1>
+      <p class="page-lead">手が離せないときの電話をAIが受け、用件・お名前・希望の日時を聞き取って記録します。<b>急ぎの内容や判断が要る内容は、AIが決めずにスタッフへ優先で回します。</b></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 class="block-title" id="demo-title">操作してみる</h2>
+      <div class="demo-note">
+        <span class="tag">このデモについて</span>
+        <ul>
+          <li>「あおば歯科クリニック」は<b>デモ用の架空の医院</b>で、電話をかけてくる方も架空です。O-kunの導入実績ではありません。</li>
+          <li>通話は<b>あらかじめ用意した会話の台本を再現</b>しています。本物のAIや電話回線にはつないでいません。</li>
+          <li>「音声で聞く」はお使いのブラウザの読み上げ機能で、本番の声とは違います。</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <p class="st-title">AIが電話を受ける</p>
+          <label class="check-line small" style="min-height:36px"><input type="checkbox" id="callVoice">音声で聞く（ブラウザの読み上げ）</label>
+        </div>
+        <div class="stage-cols">
+          <div>
+            <p class="pane-h"><span><span class="step">1</span>　電話を選んで再生する</span></p>
+            <div class="seg" role="group" aria-label="電話の例" id="callPick"></div>
+            <div class="call-head" id="callHead"><span class="dot"></span><span id="callWho">待ち受け中</span><span class="tm" id="callTime">0:00</span></div>
+            <div class="transcript" id="callLog" aria-live="polite"><div class="empty">「通話を再生」を押すと、<br>AIと電話をかけた方の会話が流れます。</div></div>
+            <div class="drow">
+              <button class="dbtn" type="button" id="callPlay">通話を再生</button>
+              <button class="dbtn line" type="button" id="callSkip" disabled>最後まで表示</button>
+            </div>
+          </div>
+          <div>
+            <p class="pane-h"><span><span class="step">2</span>　AIが聞き取って記録した内容</span></p>
+            <dl class="dl" id="callFill"></dl>
+            <div id="callSum"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" style="margin-top:28px">
+        <div class="stage-bar">
+          <p class="st-title">スタッフが見る受付の記録（デモ用の1日分）</p>
+          <div class="seg" role="group" aria-label="記録の絞り込み" style="margin:0">
+            <button type="button" data-logf="all" aria-pressed="true">すべて</button>
+            <button type="button" data-logf="wait" aria-pressed="false">折り返し待ち</button>
+          </div>
+        </div>
+        <div class="stage-body">
+          <p class="small" id="logSum" style="margin:0 0 12px"></p>
+          <div class="scroll-x"><table class="dtbl"><thead><tr><th>時刻</th><th>窓口</th><th>用件</th><th>要約</th><th>状態</th></tr></thead><tbody id="logBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="real-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">本番では</p>
+        <h2 class="block-title" id="real-title">AIに任せる電話と、<br>人が出る電話を分ける</h2>
+        <p class="note">導入の前に、いまどんな電話が何件来ているかを数えていただき、任せる範囲を一緒に決めます。</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><span><b>電話の中身を数える</b><br>1〜2週間、電話の件数と用件を記録していただき、AIに任せられる電話の割合を見積もります。</span></li>
+          <li><span><b>任せる範囲を決める</b><br>予約・変更・よくある問い合わせはAIが受け、急ぎの内容や判断が要る内容はスタッフに回します。</span></li>
+          <li><span><b>いまの番号のまま使う</b><br>手が離せない時間や時間外だけ転送するなど、電話会社の設定でつなぎ方を決めます。</span></li>
+          <li><span><b>通話の扱いを決める</b><br>録音の有無と、電話の最初に伝える案内を決めます。記録は要約と一緒に残し、あとから確かめられるようにします。</span></li>
+          <li><span><b>試験してから切り替える</b><br>想定の電話をスタッフの方にかけていただき、受け答えを直してから使い始めます。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 class="block-title" id="more-title">ほかのデモ</h2>
+      <ul class="demo-more">
+        <li><a href="../../../ai/demo/order/">注文書の読み取り<span>→</span></a></li>
+        <li><a href="../../../ai/demo/estimate/">見積書の下書き<span>→</span></a></li>
+        <li><a href="../../../ai/demo/chat/">ホームページのAIチャット<span>→</span></a></li>
+        <li><a href="../../../ai/demo/search/">社内マニュアルの検索<span>→</span></a></li>
+        <li><a href="../../../ai/demo/forecast/">仕込み数の予測<span>→</span></a></li>
+        <li><a href="../../../ai/demo/training/">AI研修の教材<span>→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>電話のたびに、手を止めていませんか</h2>
+        <p>電話の件数と用件をうかがい、AIに任せられる範囲と、人が出るべき電話をお示しします。</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-fill" href="../../../?kind=AI導入支援#contact">無料で相談する<span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-co">
+        <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+          <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" loading="lazy" decoding="async"></span>
+        </a>
+        <p>株式会社O-kun（オークン）<br>徳島県徳島市<br>法人番号 8480001012955</p>
+      </div>
+      <div class="foot-col">
+        <h2>サービス</h2>
+        <ul>
+          <li><a href="../../../web/">ホームページ制作・運用</a></li>
+          <li><a href="../../../ai/">AI導入支援・コンサルティング・研修</a></li>
+          <li><a href="../../../ai/demo/">AIのデモ</a></li>
+          <li><a href="../../../ai/subsidy/">補助金を使ったAI導入</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>会社情報</h2>
+        <ul>
+          <li><a href="../../../company/">会社概要</a></li>
+          <li><a href="../../../faq/">よくある質問</a></li>
+          <li><a href="../../../#contact">お問い合わせ</a></li>
+          <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>SNS</h2>
+        <ul>
+          <li><a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igFoot" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igFoot)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>株式会社O-kun｜徳島県徳島市のホームページ制作・AI導入支援</span>
+      <span>© 2025–2026 O-kun Inc.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

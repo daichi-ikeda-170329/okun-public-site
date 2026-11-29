@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社内マニュアルの検索のデモ（出典つきで答える）｜株式会社O-kun</title>
+<meta name="description" content="社内の規程や手順書から、質問に合う箇所を探して出典つきで答えるデモです。架空の食品工場のマニュアルを相手に、休暇の申請・経費の精算・設備のトラブル対応などを質問できます。検索はブラウザの中で実際に動きます。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="株式会社O-kun">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ohkun1121-del.github.io/ohkun/ai/demo/search/">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="../../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="alternate" type="text/plain" href="../../../llms.txt" title="AI向けの会社案内（llms.txt）">
+<meta property="og:url" content="https://ohkun1121-del.github.io/ohkun/ai/demo/search/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="株式会社O-kun">
+<meta property="og:title" content="社内マニュアルの検索のデモ（出典つきで答える）｜株式会社O-kun">
+<meta property="og:description" content="社内の規程や手順書から、質問に合う箇所を探して出典つきで答えるデモです。架空の食品工場のマニュアルを相手に、休暇の申請・経費の精算・設備のトラブル対応などを質問できます。検索はブラウザの中で実際に動きます。">
+<meta property="og:image" content="https://ohkun1121-del.github.io/ohkun/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="株式会社O-kun｜できる、どうやろう。">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ohkun1121-del.github.io/ohkun/#organization",
+      "name": "株式会社O-kun",
+      "url": "https://ohkun1121-del.github.io/ohkun/",
+      "logo": "https://ohkun1121-del.github.io/ohkun/o-kun-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/ohkun1121/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ohkun1121-del.github.io/ohkun/ai/demo/search/#webpage",
+      "url": "https://ohkun1121-del.github.io/ohkun/ai/demo/search/",
+      "name": "社内マニュアルの検索のデモ（出典つきで答える）｜株式会社O-kun",
+      "description": "社内の規程や手順書から、質問に合う箇所を探して出典つきで答えるデモです。架空の食品工場のマニュアルを相手に、休暇の申請・経費の精算・設備のトラブル対応などを質問できます。検索はブラウザの中で実際に動きます。",
+      "isPartOf": {
+        "@id": "https://ohkun1121-del.github.io/#website"
+      },
+      "about": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "inLanguage": "ja",
+      "dateModified": "2026-11-29",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ohkun1121-del.github.io/ohkun/og.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://ohkun1121-del.github.io/ohkun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI活用支援",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AIのデモ",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "社内マニュアルの検索",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/search/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="stylesheet" href="../../../assets/css/demo.css">
+<script src="../../../assets/js/main.js" defer></script>
+<script src="../../../assets/js/demo/search.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+      <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" decoding="async"></span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="../../../web/">ホームページ制作</a>
+      <a href="../../../ai/" aria-current="page">AI活用支援</a>
+      <a href="../../../company/">会社概要</a>
+      <a href="../../../faq/">よくある質問</a>
+      <a class="gnav-contact" href="../../../#contact">お問い合わせ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igHead" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igHead)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg>
+      </a>
+      <a class="nav-cta" href="../../../#contact">無料相談</a>
+      <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs" aria-label="パンくずリスト">
+        <li><a href="../../../">トップ</a></li><li><a href="../../../ai/">AI活用支援</a></li><li><a href="../../../ai/demo/">AIのデモ</a></li><li aria-current="page">社内マニュアルの検索</li>
+      </ol>
+      <p class="eyebrow">デモ 05　社内マニュアルの検索</p>
+      <h1>社内の「あれどこ？」に、<br><em>出典つき</em>で答える。</h1>
+      <p class="page-lead">規程・手順書・過去の事例から、質問に合う箇所を探して答えます。<b>答えには必ず出典（文書名と項目）を添え、マニュアルに無いことは「見つからない」と答えます。</b></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 class="block-title" id="demo-title">操作してみる</h2>
+      <div class="demo-note">
+        <span class="tag">このデモについて</span>
+        <ul>
+          <li>「しらさぎ食品」と社内の文書は<b>すべて架空</b>です。O-kunの導入実績ではありません。</li>
+          <li>検索は<b>ブラウザの中で実際に動いています</b>。ただし、文字の並びが似ている箇所を探す簡単な方法で、AIにはつないでいません。答えには、見つかった箇所をそのまま示しています。</li>
+          <li>本番では、AIが質問の意味をくみ取って探し、見つかった箇所を要約して答えます。入力した内容は外部に送られません。</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <p class="st-title">架空の食品工場の、社内マニュアルに質問する</p>
+          <p class="st-sub">文書14か所（就業規則・経費・設備・衛生・社用車など）が対象</p>
+        </div>
+        <div class="stage-cols">
+          <div>
+            <p class="pane-h"><span><span class="step">1</span>　質問する</span></p>
+            <form id="qaForm">
+              <label class="dfield" for="qaInput">質問（自由に書き換えられます）</label>
+              <input class="dinput" id="qaInput" type="text" autocomplete="off" placeholder="例: 有給休暇はいつまでに申請する？" enterkeyhint="search">
+              <div class="drow"><button class="dbtn" type="submit">探す</button></div>
+            </form>
+            <p class="small muted" style="margin:22px 0 8px">質問の例</p>
+            <div class="chips">
+              <button type="button" data-q>有給休暇はいつまでに申請する？</button>
+              <button type="button" data-q>第2冷凍庫の温度が上がったら？</button>
+              <button type="button" data-q>交通費の精算の締め切りは？</button>
+              <button type="button" data-q>ラベルのプリンターが動かない</button>
+              <button type="button" data-q>えびを使う日の注意は？</button>
+              <button type="button" data-q>社用車で事故を起こしたら？</button>
+              <button type="button" data-q>ボーナスはいつ出る？</button>
+            </div>
+            <details class="ref">
+              <summary>検索の対象にしている文書（架空）</summary>
+              <ul class="hit-list" id="qaDocs" style="margin:0 0 14px"></ul>
+            </details>
+          </div>
+          <div>
+            <p class="pane-h"><span><span class="step">2</span>　答えと出典</span></p>
+            <div id="qaOut" aria-live="polite"><div class="empty">質問すると、マニュアルの該当箇所を<br>出典つきで示します。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="real-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">本番では</p>
+        <h2 class="block-title" id="real-title">社内の文書を集めて、<br>出典つきで答える</h2>
+        <p class="note">「誰に聞けばいいか分からない」「ベテランに聞かないと分からない」を減らすための仕組みです。</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><span><b>文書を集めて整える</b><br>規程・手順書・過去の対応記録など、散らばっている文書を集め、古いものや重複を整理します。</span></li>
+          <li><span><b>出典を必ず示す</b><br>答えには文書名と項目を添え、元の文書を開いて確かめられるようにします。</span></li>
+          <li><span><b>無いものは無いと答える</b><br>文書に無いことは推測で答えず、担当の部署を案内します。答えられなかった質問は、文書を足す手がかりにします。</span></li>
+          <li><span><b>見せる範囲を分ける</b><br>人事や給与など、見てよい人が限られる文書は、権限に合わせて検索の対象を分けます。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 class="block-title" id="more-title">ほかのデモ</h2>
+      <ul class="demo-more">
+        <li><a href="../../../ai/demo/order/">注文書の読み取り<span>→</span></a></li>
+        <li><a href="../../../ai/demo/estimate/">見積書の下書き<span>→</span></a></li>
+        <li><a href="../../../ai/demo/chat/">ホームページのAIチャット<span>→</span></a></li>
+        <li><a href="../../../ai/demo/phone/">AI電話受付<span>→</span></a></li>
+        <li><a href="../../../ai/demo/forecast/">仕込み数の予測<span>→</span></a></li>
+        <li><a href="../../../ai/demo/training/">AI研修の教材<span>→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>社内の「あれどこ？」に、時間を取られていませんか</h2>
+        <p>よく聞かれることと、いまの文書の置き場所をうかがい、AIで答えられる範囲をお示しします。</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-fill" href="../../../?kind=AI導入支援#contact">無料で相談する<span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-co">
+        <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+          <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" loading="lazy" decoding="async"></span>
+        </a>
+        <p>株式会社O-kun（オークン）<br>徳島県徳島市<br>法人番号 8480001012955</p>
+      </div>
+      <div class="foot-col">
+        <h2>サービス</h2>
+        <ul>
+          <li><a href="../../../web/">ホームページ制作・運用</a></li>
+          <li><a href="../../../ai/">AI導入支援・コンサルティング・研修</a></li>
+          <li><a href="../../../ai/demo/">AIのデモ</a></li>
+          <li><a href="../../../ai/subsidy/">補助金を使ったAI導入</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>会社情報</h2>
+        <ul>
+          <li><a href="../../../company/">会社概要</a></li>
+          <li><a href="../../../faq/">よくある質問</a></li>
+          <li><a href="../../../#contact">お問い合わせ</a></li>
+          <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>SNS</h2>
+        <ul>
+          <li><a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igFoot" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igFoot)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>株式会社O-kun｜徳島県徳島市のホームページ制作・AI導入支援</span>
+      <span>© 2025–2026 O-kun Inc.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
