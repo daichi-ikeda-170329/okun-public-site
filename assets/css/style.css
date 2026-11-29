@@ -280,7 +280,6 @@ h1 .dot{color:var(--blue)}
 .form-ok .okmark{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 22px;border-radius:50%;background:#e5edf8;color:var(--blue);font-size:22px;font-weight:700}
 .form-ok h3{margin:0 0 11px;font-size:23px}
 .form-ok p{margin:0;color:var(--sub);font-size:15px;line-height:1.9}
-.form-err{margin:0;padding:13px 15px;border-radius:7px;background:#fff0ef;color:#a6382c;font-size:14px;font-weight:700}
 
 /* Footer */
 footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)}
@@ -479,7 +478,6 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
   .tbl tbody th{width:38%}
 }
 
-.form-err a{color:inherit;text-decoration:underline;font-weight:700}
 .form-ok:focus{outline:none}
 @media(max-width:780px){.h1-kicker{font-size:13.5px;margin-bottom:16px}}
 
