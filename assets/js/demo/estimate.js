@@ -26,14 +26,22 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(s) {
     return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-      .replace(/[一二三四五六七八九十]/g, function (c) { return '一二三四五六七八九十'.indexOf(c) + 1; });
+      /* 漢数字は、台・か所などの数え方の直前にあるときだけ数字にする（「三好様」「一度」は変えない） */
+      .replace(/([一二三四五六七八九十]+)(?=\s*(台|か所|箇所|ヶ所|カ所|個|式|部屋|枚))/g, function (k) {
+        var D = '一二三四五六七八九';
+        var i = k.indexOf('十');
+        if (i < 0) return String(D.indexOf(k) + 1);
+        var tens = i === 0 ? 1 : D.indexOf(k.charAt(0)) + 1;
+        var ones = i === k.length - 1 ? 0 : D.indexOf(k.charAt(i + 1)) + 1;
+        return String(tens * 10 + ones);
+      });
   }
   function hasAny(s, list) { return (list || []).some(function (k) { return s.indexOf(k) >= 0; }); }
 
   /* 単価表を表に出す */
   var tb = document.querySelector('#estPrices tbody');
   tb.innerHTML = PRICES.map(function (p) {
-    return '<tr><td>' + p.name + '</td><td>' + p.unit + '</td><td class="num">' + yen(p.price) + '</td><td class="small muted">' + p.keys.join('・') + '</td></tr>';
+    return '<tr><td>' + p.name + '</td><td class="u">' + p.unit + '</td><td class="num">' + yen(p.price) + '</td><td class="small muted">' + p.keys.join('・') + '</td></tr>';
   }).join('');
 
   function parse(text) {
@@ -98,12 +106,16 @@
   }
 
   function run() {
+    if (!memo.value.trim()) {
+      out.innerHTML = '<div class="empty">メモが空です。現場のメモを書くか、上の見本を選んでください。</div>';
+      return;
+    }
     var r = parse(memo.value);
     var sub = 0;
     var body = r.lines.map(function (l) {
       var amt = l.qty * l.p.price;
       sub += amt;
-      return '<tr' + (l.need ? ' class="need"' : '') + '><td>' + esc(l.p.name) + '<span class="only-sp small muted">単価 ' + yen(l.p.price) + '円</span>' + (l.need ? ' <span class="flag">要確認</span><br><span class="small muted">' + esc(l.need) + '</span>' : '') + '</td><td class="num">' + l.qty + l.p.unit + '</td><td class="num hide-sp">' + yen(l.p.price) + '</td><td class="num">' + yen(amt) + '</td></tr>';
+      return '<tr' + (l.need ? ' class="need"' : '') + '><td>' + esc(l.p.name) + '<span class="only-sp small muted">単価' + yen(l.p.price) + '円</span>' + (l.need ? ' <span class="flag">要確認</span><br><span class="small muted">' + esc(l.need) + '</span>' : '') + '</td><td class="num">' + l.qty + l.p.unit + '</td><td class="num hide-sp">' + yen(l.p.price) + '</td><td class="num">' + yen(amt) + '</td></tr>';
     }).join('');
     if (r.parking) body += '<tr class="need"><td>駐車料金 <span class="flag">要確認</span></td><td class="num">1式</td><td class="num hide-sp">—</td><td class="num">別途（実費）</td></tr>';
     if (!r.lines.length) body = '<tr><td colspan="4" class="muted">単価表にある品目が、メモから見つかりませんでした。</td></tr>';
@@ -134,7 +146,10 @@
       run();
     });
   });
-  document.getElementById('estRun').addEventListener('click', run);
+  document.getElementById('estRun').addEventListener('click', function () {
+    run();
+    if (window.innerWidth <= 1020) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   memo.value = MEMOS[0];
   run();
 })();

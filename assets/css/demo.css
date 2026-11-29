@@ -67,7 +67,7 @@
 .scanline{position:absolute;left:0;right:0;top:0;height:3px;background:var(--blue);opacity:.55;transform:translateY(0)}
 
 /* チャット */
-.site-mock{position:relative;min-height:600px;background:#f6f4ef;overflow:hidden}
+.site-mock{position:relative;min-height:640px;background:#f6f4ef;overflow:hidden}
 .site-mock .sm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#fff;border-bottom:1px solid #e6e1d8}
 .site-mock .sm-name{margin:0;font-size:16px;font-weight:700;letter-spacing:.04em;color:#2e4a3f}
 .site-mock .sm-nav{display:flex;gap:18px;color:#56645c;font-size:13px}
@@ -80,7 +80,7 @@
 .chat-h b{font-size:14px}
 .chat-h span{color:var(--faint);font-size:11.5px}
 .chat-log{flex:1;overflow-y:auto;padding:14px 14px 4px;background:#fbfbfc}
-.msg{max-width:86%;margin:0 0 10px;padding:9px 13px;border-radius:10px;font-size:14px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.msg{width:fit-content;max-width:86%;margin:0 0 10px;padding:9px 13px;border-radius:10px;font-size:14px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
 .msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:3px}
 .msg.user{margin-left:auto;background:var(--navy);color:#fff;border-top-right-radius:3px}
 .msg.sys{max-width:100%;padding:6px 10px;border:1px dashed #b8c2cf;background:transparent;color:var(--sub);font-size:12px}
@@ -105,7 +105,7 @@
 .tline.ai .who{color:var(--blue)}
 .tline.ai p{margin:0}
 .tline p{margin:0}
-.fill{transition:background .6s}
+.fill{transition:background .25s}
 .fill.hit{background:#e6eefb}
 .summary{margin-top:18px;padding:16px 18px;border:1px solid var(--navy);border-radius:8px}
 .summary h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px}
@@ -141,7 +141,7 @@ mark{background:#dfe9fb;color:inherit;padding:0 1px;border-radius:2px}
 /* 研修 */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--navy)}
 .pair>div{min-width:0;padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
-.pair>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.pair>div+div{padding-left:22px;padding-right:0;border-left:1px solid var(--line)}
 .pair h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px}
 .prompt{margin:0 0 14px;padding:14px 16px;border-radius:8px;background:#f3f5f8;font-size:14px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
 .out{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
@@ -210,7 +210,7 @@ mark{background:#dfe9fb;color:inherit;padding:0 1px;border-radius:2px}
 .estdoc .total{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .estdoc .total b{font:700 24px/1 var(--en);font-variant-numeric:tabular-nums}
 .todo{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.todo li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.75}
+.todo li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.75}
 .todo-h{margin:20px 0 0;font-size:14px;font-weight:700}
 .meter.steps li{grid-template-columns:2em 1fr}
 
@@ -222,3 +222,19 @@ mark{background:#dfe9fb;color:inherit;padding:0 1px;border-radius:2px}
   .dtbl{font-size:13.5px}
   .dtbl th,.dtbl td{padding:9px 8px 9px 0}
 }
+
+/* 点検で見つかったずれの修正 */
+.transcript .empty{min-height:100%;height:100%}
+.dtbl th:last-child,.dtbl td:last-child{padding-right:0}
+.dtbl .unit,.dtbl td.u{white-space:nowrap}
+.dtbl tr.need td:first-child{padding-left:8px}
+.check-line{min-height:0}
+.demo-shot img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.doc-view img{max-height:640px;object-fit:contain;object-position:top}
+#callPlay{min-width:9.5em}
+@media(max-width:780px){.transcript .empty{height:auto}}
+.dtbl tr.need-note td{padding-top:0}
+.dtbl tr.need:has(+ tr.need-note) td{border-bottom:0}
+.out .out-tbl{margin:4px 0 10px;white-space:normal}
+.out .out-tbl th,.out .out-tbl td{padding:6px 10px 6px 0}
+.dtbl .nowrap{white-space:nowrap}

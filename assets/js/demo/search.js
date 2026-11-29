@@ -73,7 +73,7 @@
       for (var i = 0; i < w.length; i++) {
         for (var len = w.length - i; len >= 2; len--) {
           var sub = w.substr(i, len);
-          if (len === 2 && STOP.indexOf(sub) >= 0) continue;
+          if (len === 2 && (STOP.indexOf(sub) >= 0 || /^[ぁ-ん]+$/.test(sub))) continue;
           var at = text.indexOf(sub);
           if (at < 0) continue;
           while (at >= 0) { for (var k = at; k < at + len; k++) on[k] = true; at = text.indexOf(sub, at + 1); }
@@ -110,19 +110,20 @@
     if (!confident(r)) {
       html += '<div class="qa-ans"><h4>マニュアルの中に、答えが見つかりませんでした</h4><p>推測では答えません。担当の部署（総務課）に確かめてください。</p>' +
         '<p class="src">本番では、答えられなかった質問を記録し、マニュアルに足すかどうかを担当の方が判断できるようにします。</p></div>';
-      if (top) html += '<p class="small muted" style="margin:14px 0 0">近いかもしれない箇所（一致の度合いが低いため、答えには使っていません）</p>';
     } else {
       html += '<div class="qa-ans"><h4>見つかった答え</h4><p>' + highlight(top.d.text, q) + '</p>' +
-        '<p class="src">出典: ' + esc(top.d.doc) + ' ＞ ' + esc(top.d.sec) + '　<span class="score">一致 ' + Math.round(top.score * 100) + '%</span></p></div>';
-      if (r.hits.length > 1) html += '<p class="small muted" style="margin:14px 0 0">ほかに関係しそうな箇所</p>';
+        '<p class="src">出典：' + esc(top.d.doc) + ' ＞ ' + esc(top.d.sec) + '　<span class="score">一致' + Math.round(top.score * 100) + '%</span></p></div>';
     }
-    var rest = !confident(r) ? r.hits.slice(0, 2) : r.hits.slice(1, 3);
+    /* 一致の度合いが低すぎる箇所は、関係が薄いので出さない */
+    var rest = (!confident(r) ? r.hits.slice(0, 2) : r.hits.slice(1, 3)).filter(function (h) { return h.score >= (confident(r) ? 0.15 : 0.25); });
     if (rest.length) {
+      html += '<p class="small muted" style="margin:14px 0 0">' + (confident(r) ? 'ほかに関係しそうな箇所' : '近いかもしれない箇所（一致の度合いが低いため、答えには使っていません）') + '</p>';
       html += '<ul class="hit-list">' + rest.map(function (h) {
-        return '<li><span class="doc">' + esc(h.d.doc) + ' ＞ ' + esc(h.d.sec) + ' <span class="score">一致 ' + Math.round(h.score * 100) + '%</span></span>' + highlight(h.d.text, q) + '</li>';
+        return '<li><span class="doc">' + esc(h.d.doc) + ' ＞ ' + esc(h.d.sec) + ' <span class="score">一致' + Math.round(h.score * 100) + '%</span></span>' + highlight(h.d.text, q) + '</li>';
       }).join('') + '</ul>';
     }
     out.innerHTML = html;
+    if (window.innerWidth <= 1020) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });

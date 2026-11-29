@@ -69,10 +69,13 @@
       img.src = IMG + s.img;
       img.alt = s.alt;
       cap.textContent = s.cap;
+      clearTimeout(timer);
+      scan.hidden = true;
       runBtn.disabled = false;
       empty();
     });
   });
+  var timer = null;
 
   runBtn.addEventListener('click', function () {
     runBtn.disabled = true;
@@ -91,15 +94,20 @@
       };
       requestAnimationFrame(step);
     }
-    setTimeout(function () { render(SAMPLES[current]); runBtn.disabled = false; }, dur + 80);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      render(SAMPLES[current]);
+      runBtn.disabled = false;
+      if (window.innerWidth <= 1020) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, dur + 80);
   });
 
   function render(s) {
     var needCount = Object.keys(s.needHead).length + s.lines.filter(function (l) { return l.need; }).length;
     var html = '';
     html += '<p class="small" style="margin:0 0 12px">' + (needCount
-      ? '<span class="flag solid">要確認 ' + needCount + '件</span>　印の付いた項目を先に確かめてください。'
-      : '<span class="flag mute">要確認 0件</span>　印はありませんが、数量・金額と明細の件数は原本と照合します。') + '</p>';
+      ? '<span class="flag solid">要確認' + needCount + '件</span>　印の付いた項目を先に確かめてください。'
+      : '<span class="flag mute">要確認0件</span>　印はありませんが、数量・金額と明細の件数は原本と照合します。') + '</p>';
     html += '<dl class="dl">';
     Object.keys(s.head).forEach(function (k) {
       var n = s.needHead[k];
@@ -111,10 +119,11 @@
       var q = l.need
         ? '<input class="dinput" style="width:4.6em;margin:0;padding:4px 6px;text-align:right" type="number" min="0" inputmode="numeric" value="' + l.qty + '" data-qty="' + i + '" aria-label="' + esc(l.name) + 'の数量">'
         : l.qty;
-      html += '<tr' + (l.need ? ' class="need"' : '') + '><td>' + esc(l.name) + '<span class="only-sp small muted">単価 ' + yen(l.price) + '円</span>' + (l.need ? ' <span class="flag">要確認</span><br><span class="small muted">' + esc(l.need) + '</span>' : '') + '</td>' +
+      html += '<tr' + (l.need ? ' class="need"' : '') + '><td>' + esc(l.name) + '<span class="only-sp small muted">単価' + yen(l.price) + '円</span>' + (l.need ? ' <span class="flag">要確認</span>' : '') + '</td>' +
         '<td class="num">' + q + ' ' + l.unit + '</td><td class="num hide-sp">' + yen(l.price) + '</td>' +
         '<td class="num" data-amt="' + i + '">' + yen(l.qty * l.price) + '</td>' +
-        '<td><label class="check-line" style="min-height:32px"><input type="checkbox" data-ok="' + i + '" aria-label="' + esc(l.name) + 'を原本と照合した"><span class="small hide-sp">済</span></label></td></tr>';
+        '<td><label class="check-line"><input type="checkbox" data-ok="' + i + '" aria-label="' + esc(l.name) + 'を原本と照合した"><span class="small hide-sp">済</span></label></td></tr>' +
+        (l.need ? '<tr class="need need-note"><td colspan="5"><span class="small muted">' + esc(l.need) + '</span></td></tr>' : '');
     });
     html += '</tbody><tfoot><tr><td colspan="2">合計（税抜・注文書の単価から計算）</td><td class="hide-sp"></td><td class="num" id="ordTotal"></td><td></td></tr></tfoot></table></div>';
     html += '<p class="pane-h" style="margin-top:22px"><span><span class="step">3</span>　照合が済んだら書き出す</span></p>';
@@ -136,11 +145,12 @@
       var boxes = out.querySelectorAll('[data-ok]');
       var done = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
       csvBtn.disabled = done < boxes.length;
-      left.textContent = done < boxes.length ? 'あと ' + (boxes.length - done) + ' 行の照合が残っています' : 'すべての行を照合しました';
+      left.textContent = done < boxes.length ? 'あと' + (boxes.length - done) + '行の照合が残っています' : 'すべての行を照合しました';
     }
     out.querySelectorAll('[data-qty]').forEach(function (inp) {
       inp.addEventListener('input', function () {
         var v = parseInt(inp.value, 10);
+        if (v < 0) { v = 0; inp.value = 0; }
         lines[+inp.getAttribute('data-qty')].qty = isNaN(v) ? 0 : v;
         refresh();
       });

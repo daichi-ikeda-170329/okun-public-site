@@ -10,7 +10,7 @@
       caller: "40代・女性",
       result: { status: "done", label: "予約を登録しました" },
       lines: [
-        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックの AI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
+        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックのAI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
         { who: "caller", text: "初めてなんですけど、検診とクリーニングをお願いしたくて。" },
         { who: "ai", text: "初めての方の、検診とクリーニングですね。ご希望の曜日や時間帯はありますか。", fill: { purpose: "新規予約（初診）", detail: "検診・クリーニング" } },
         { who: "caller", text: "来週の火曜日の、午前中がいいです。" },
@@ -32,11 +32,11 @@
       caller: "60代・男性",
       result: { status: "done", label: "予約を変更しました" },
       lines: [
-        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックの AI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
+        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックのAI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
         { who: "caller", text: "明日の予約なんだけど、ちょっと行けなくなって。変えてもらえるかな。" },
         { who: "ai", text: "ご予約の変更ですね。確認のため、診察券の番号か、お名前と生年月日を教えてください。", fill: { purpose: "予約の変更" } },
         { who: "caller", text: "番号は 1 2 0 4 です。" },
-        { who: "ai", text: "1204番、田中一郎さまですね。明日金曜日の15時のご予約を確認しました。いつに変更されますか。", fill: { name: "田中 一郎（診察券 1204）", detail: "変更前: 明日（金）15:00" } },
+        { who: "ai", text: "1204番、田中一郎さまですね。明日土曜日の15時のご予約を確認しました。いつに変更されますか。", fill: { name: "田中 一郎（診察券 1204）", detail: "変更前: 明日（土）15:00" } },
         { who: "caller", text: "来週の月曜の夕方は空いてる？" },
         { who: "ai", text: "来週月曜日は、16時半と17時半が空いています。", fill: { wish: "来週月曜・夕方" } },
         { who: "caller", text: "じゃあ 17時半で。" },
@@ -48,11 +48,11 @@
     {
       id: "pain",
       title: "急な痛みの相談",
-      desc: "当日に診てほしい方。AI は診断せず、スタッフにつなぐ",
+      desc: "当日に診てほしい方。AIは診断せず、スタッフにつなぐ",
       caller: "30代・男性",
       result: { status: "callback", label: "スタッフの折り返し待ち（優先）" },
       lines: [
-        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックの AI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
+        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックのAI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
         { who: "caller", text: "昨日の夜から奥歯がずきずき痛くて。今日診てもらえませんか。" },
         { who: "ai", text: "痛みがあってお困りですね。当日の診療は、スタッフが空きを確認してご案内します。そのために、いくつか伺います。顔が大きく腫れている、息がしにくいといった症状はありますか。", fill: { purpose: "当日の診療の相談（痛み）", detail: "奥歯の痛み・昨夜から" } },
         { who: "caller", text: "腫れはないです。痛いだけです。" },
@@ -70,7 +70,7 @@
       caller: "50代・女性",
       result: { status: "done", label: "回答して終了" },
       lines: [
-        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックの AI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
+        { who: "ai", text: "お電話ありがとうございます。あおば歯科クリニックのAI受付です。通話は応対の確認のために録音しています。ご用件をお話しください。" },
         { who: "caller", text: "土曜日って何時までやってますか。" },
         { who: "ai", text: "土曜日は、午前が9時から13時、午後が14時から17時までです。受付は終了の30分前までです。", fill: { purpose: "問い合わせ（診療時間）" } },
         { who: "caller", text: "車で行っても大丈夫？" },
@@ -208,16 +208,20 @@
   skip.addEventListener('click', function () {
     stop();
     while (idx < cur.lines.length) { show(cur.lines[idx]); idx++; }
+    /* 最後まで再生したときの通話時間の目安を出す */
+    var est = cur.lines.reduce(function (a, l) { return a + Math.min(4200, 900 + l.text.length * 55); }, 0) / 1000;
+    sec = Math.max(sec, Math.round(est));
+    time.textContent = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2);
     finish();
   });
 
   /* 受付の記録 */
   var body = document.getElementById('logBody');
   var waitN = LOGS.filter(function (l) { return l.status !== '完了'; }).length;
-  document.getElementById('logSum').innerHTML = 'この日の受付 ' + LOGS.length + '件（電話 ' + LOGS.filter(function (l) { return l.ch === '電話'; }).length + '件・チャット ' + LOGS.filter(function (l) { return l.ch === 'Web'; }).length + '件）。うち <b>折り返し待ち ' + waitN + '件</b>。すべて架空のデータです。';
+  document.getElementById('logSum').innerHTML = 'この日の受付は' + LOGS.length + '件（電話' + LOGS.filter(function (l) { return l.ch === '電話'; }).length + '件・チャット' + LOGS.filter(function (l) { return l.ch === 'Web'; }).length + '件）。うち<b>折り返し待ちが' + waitN + '件</b>。すべて架空のデータです。';
   function drawLogs(f) {
     body.innerHTML = LOGS.filter(function (l) { return f === 'all' || l.status !== '完了'; }).map(function (l) {
-      return '<tr' + (l.status !== '完了' ? ' class="need"' : '') + '><td>' + l.time + '</td><td>' + (l.ch === 'Web' ? 'チャット' : '電話') + '</td><td>' + esc(l.topic) + '</td><td>' + esc(l.summary) + '</td><td>' + (l.status === '完了' ? '<span class="flag mute">完了</span>' : '<span class="flag">折り返し待ち</span>') + '</td></tr>';
+      return '<tr' + (l.status !== '完了' ? ' class="need"' : '') + '><td class="nowrap">' + l.time + '<span class="only-sp small muted">' + (l.ch === 'Web' ? 'チャット' : '電話') + '</span></td><td class="hide-sp">' + (l.ch === 'Web' ? 'チャット' : '電話') + '</td><td class="hide-sp">' + esc(l.topic) + '</td><td><b class="only-sp">' + esc(l.topic) + '</b>' + esc(l.summary) + '</td><td class="nowrap">' + (l.status === '完了' ? '<span class="flag mute">完了</span>' : '<span class="flag">折り返し待ち</span>') + '</td></tr>';
     }).join('');
   }
   document.querySelectorAll('[data-logf]').forEach(function (b) {

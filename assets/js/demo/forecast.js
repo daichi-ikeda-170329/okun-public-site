@@ -6,7 +6,7 @@
   var WX = { sun: '晴れ', cloud: 'くもり', rain: '雨' };
 
   /* ---- 架空の販売データ（8週間・月〜土）を、決まった乱数で作る ---- */
-  var seed = 20261129;
+  var seed = 20261152;
   function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
   var BASE = [92, 85, 88, 84, 106, 70];
   var TRUE_WX = { sun: 1, cloud: 0.95, rain: 0.8 };
@@ -83,10 +83,10 @@
 
   function pct(v) { return Math.round(v * 100); }
   document.getElementById('fcModel').innerHTML =
-    '<li><b>曜日の基準</b><span>' + WD.map(function (w, d) { return w + ' ' + Math.round(M.base[d]); }).join('・') + '（食・晴れの日）</span></li>' +
-    '<li><b>天気</b><span>くもりの日は晴れの ' + pct(M.wf.cloud) + '%、雨の日は ' + pct(M.wf.rain) + '%</span></li>' +
-    '<li><b>イベント</b><span>近くでイベントがある日は ' + pct(M.ef) + '%（過去 ' + HIST.filter(function (x) { return x.ev; }).length + ' 日分から）</span></li>' +
-    '<li><b>ばらつき</b><span>予測とのずれは、おおむね ±' + pct(M.sd * 1.28) + '% の中に収まる（過去の8割の日）</span></li>';
+    '<li><b>曜日の基準</b><span>' + WD.map(function (w, d) { return w + Math.round(M.base[d]); }).join('・') + '（食・晴れの日）</span></li>' +
+    '<li><b>天気</b><span>くもりの日は晴れの' + pct(M.wf.cloud) + '%、雨の日は' + pct(M.wf.rain) + '%</span></li>' +
+    '<li><b>イベント</b><span>近くでイベントがある日は' + pct(M.ef) + '%（過去' + HIST.filter(function (x) { return x.ev; }).length + '日分から）</span></li>' +
+    '<li><b>ばらつき</b><span>予測とのずれは、おおむね±' + pct(M.sd * 1.28) + '%の中に収まる（過去の8割の日）</span></li>';
   document.getElementById('fcErr').innerHTML =
     '<div><p class="k">このデモの予測</p><p class="v">±' + mean(errModel).toFixed(1) + '<small>食</small></p><p class="s">1日あたりの平均のずれ</p></div>' +
     '<div><p class="k">「先週の同じ曜日と同じ数」</p><p class="v">±' + mean(errNaive).toFixed(1) + '<small>食</small></p><p class="s">比べるための、いちばん簡単な決め方</p></div>' +
@@ -94,23 +94,28 @@
 
   function draw() {
     var rows = NEXT.map(function (n, d) {
-      var p = predict(M, d, n.wx, n.ev);
-      var lo = p * (1 - 1.28 * M.sd), hi = p * (1 + 1.28 * M.sd);
-      var prep = Math.ceil(policy === 'safe' ? hi : p);
+      /* 表に出す値（整数）で計算し、表の数字と合計・仕込み数が食い違わないようにする */
+      var raw = predict(M, d, n.wx, n.ev);
+      var p = Math.round(raw);
+      var lo = Math.round(raw * (1 - 1.28 * M.sd)), hi = Math.round(raw * (1 + 1.28 * M.sd));
+      var prep = policy === 'safe' ? hi : p;
       return { d: d, n: n, p: p, lo: lo, hi: hi, prep: prep };
     });
     document.getElementById('fcBody').innerHTML = rows.map(function (r) {
-      return '<tr><td>' + WD[r.d] + '</td><td>' + WX[r.n.wx] + (r.n.ev ? '・イベント' : '') + '</td><td class="num">' + Math.round(r.p) + '</td><td class="num">' + Math.round(r.lo) + '〜' + Math.round(r.hi) + '</td><td class="num"><b>' + r.prep + '</b></td></tr>';
+      return '<tr><td>' + WD[r.d] + '</td><td>' + WX[r.n.wx] + (r.n.ev ? '・イベント' : '') + '</td><td class="num">' + r.p + '</td><td class="num">' + r.lo + '〜' + r.hi + '</td><td class="num"><b>' + r.prep + '</b></td></tr>';
     }).join('');
     var tp = rows.reduce(function (s, r) { return s + r.p; }, 0);
     var tprep = rows.reduce(function (s, r) { return s + r.prep; }, 0);
-    document.getElementById('fcFoot').innerHTML = '<tr><td colspan="2">来週の合計</td><td class="num">' + Math.round(tp) + '</td><td></td><td class="num">' + tprep + '</td></tr>';
+    document.getElementById('fcFoot').innerHTML = '<tr><td colspan="2">来週の合計</td><td class="num">' + tp + '</td><td></td><td class="num">' + tprep + '</td></tr>';
     chart(rows);
   }
 
   function chart(rows) {
-    var past = HIST.slice(24);
-    var W = 1000, H = 300, L = 44, R = 10, T = 16, B = 44;
+    /* スマホでは直近2週間に絞り、文字が小さくなりすぎない座標で描く */
+    var narrow = window.innerWidth <= 600;
+    var past = HIST.slice(narrow ? 36 : 24);
+    var W = narrow ? 430 : 1000, H = narrow ? 320 : 300, L = narrow ? 34 : 44, R = 6, T = 16, B = 44;
+    var fs = narrow ? 13 : 12;
     var n = past.length + rows.length + 2;
     var bw = (W - L - R) / n;
     var max = 150;
@@ -118,12 +123,12 @@
     var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="直近4週間の販売数（灰色）と、来週の予測（青）と予測の幅">';
     [0, 50, 100, 150].forEach(function (v) {
       s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d6dce3" stroke-width="1"/>';
-      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="#636e7c">' + v + '</text>';
+      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="' + fs + '" fill="#636e7c">' + v + '</text>';
     });
     past.forEach(function (x, i) {
       var cx = L + bw * i;
-      s += '<rect x="' + (cx + bw * 0.18) + '" y="' + y(x.n) + '" width="' + (bw * 0.64) + '" height="' + (y(0) - y(x.n)) + '" fill="' + (x.wx === 'rain' ? '#aab4c2' : '#d6dce3') + '"><title>' + (4 - x.w + 4) + '週前の' + WD[x.d] + '曜・' + WX[x.wx] + (x.ev ? '・イベント' : '') + ': ' + x.n + '食</title></rect>';
-      if (x.d === 0) s += '<text x="' + (cx + bw * 3) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="#596779">' + (x.w === 7 ? '先週' : (8 - x.w) + '週前') + '</text>';
+      s += '<rect x="' + (cx + bw * 0.18) + '" y="' + y(x.n) + '" width="' + (bw * 0.64) + '" height="' + (y(0) - y(x.n)) + '" fill="' + (x.wx === 'rain' ? '#aab4c2' : '#d6dce3') + '"><title>' + (x.w === 7 ? '先週' : (8 - x.w) + '週前') + 'の' + WD[x.d] + '曜・' + WX[x.wx] + (x.ev ? '・イベント' : '') + ': ' + x.n + '食</title></rect>';
+      if (x.d === 0) s += '<text x="' + (cx + bw * 3) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="' + fs + '" fill="#596779">' + (x.w === 7 ? '先週' : (8 - x.w) + '週前') + '</text>';
     });
     var off = past.length + 2;
     s += '<line x1="' + (L + bw * (off - 1)) + '" x2="' + (L + bw * (off - 1)) + '" y1="' + T + '" y2="' + y(0) + '" stroke="#636e7c" stroke-dasharray="3 4"/>';
@@ -134,10 +139,15 @@
       s += '<line x1="' + (cx + bw * 0.3) + '" x2="' + (cx + bw * 0.7) + '" y1="' + y(r.hi) + '" y2="' + y(r.hi) + '" stroke="#152238" stroke-width="1.5"/>';
       s += '<line x1="' + (cx + bw * 0.3) + '" x2="' + (cx + bw * 0.7) + '" y1="' + y(r.lo) + '" y2="' + y(r.lo) + '" stroke="#152238" stroke-width="1.5"/>';
     });
-    s += '<text x="' + (L + bw * (off + 3)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#245fca">来週（予測）</text>';
+    s += '<text x="' + (L + bw * (off + 3)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="#245fca">来週（予測）</text>';
     s += '</svg>';
     document.getElementById('fcChart').innerHTML = s;
   }
 
   draw();
+  var lastNarrow = window.innerWidth <= 600, rt = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { var nw = window.innerWidth <= 600; if (nw !== lastNarrow) { lastNarrow = nw; draw(); } }, 150);
+  });
 })();
