@@ -20,6 +20,25 @@
     });
   }
 
+  /* スマホの画面下に出す相談ボタン。フォームや相談の帯が見えている間は隠す */
+  (function () {
+    var logo = document.querySelector('header .logo');
+    if (!logo || document.body.hasAttribute('data-no-mcta')) return;
+    var root = logo.getAttribute('href');
+    var bar = document.createElement('div');
+    bar.className = 'm-cta';
+    bar.innerHTML = '<a href="' + root + '#contact"><span>無料で相談する</span><small>2営業日以内にご連絡</small></a>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mcta');
+    if (!('IntersectionObserver' in window)) return;
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      bar.classList.toggle('hide', seen.size > 0);
+    });
+    document.querySelectorAll('#contact, .cta-band, footer, .page-hero, .hero').forEach(function (el) { io.observe(el); });
+  })();
+
   var form = document.getElementById('ctForm');
   if (!form) return;
   var params = new URLSearchParams(location.search);

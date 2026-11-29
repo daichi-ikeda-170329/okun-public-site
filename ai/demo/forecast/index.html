@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕込み数の予測のデモ（販売数と天気から）｜株式会社O-kun</title>
+<meta name="description" content="過去の販売数・曜日・天気から、来週の販売数と仕込み数の目安を出すデモです。架空の弁当店の8週間分のデータを使い、天気やイベントを変えると予測が変わります。計算はブラウザの中で実際に行い、過去のデータでのずれも示します。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="株式会社O-kun">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ohkun1121-del.github.io/ohkun/ai/demo/forecast/">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="../../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="alternate" type="text/plain" href="../../../llms.txt" title="AI向けの会社案内（llms.txt）">
+<meta property="og:url" content="https://ohkun1121-del.github.io/ohkun/ai/demo/forecast/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="株式会社O-kun">
+<meta property="og:title" content="仕込み数の予測のデモ（販売数と天気から）｜株式会社O-kun">
+<meta property="og:description" content="過去の販売数・曜日・天気から、来週の販売数と仕込み数の目安を出すデモです。架空の弁当店の8週間分のデータを使い、天気やイベントを変えると予測が変わります。計算はブラウザの中で実際に行い、過去のデータでのずれも示します。">
+<meta property="og:image" content="https://ohkun1121-del.github.io/ohkun/assets/img/og/ai-demo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIのデモ｜株式会社O-kun">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ohkun1121-del.github.io/ohkun/#organization",
+      "name": "株式会社O-kun",
+      "url": "https://ohkun1121-del.github.io/ohkun/",
+      "logo": "https://ohkun1121-del.github.io/ohkun/o-kun-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/ohkun1121/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ohkun1121-del.github.io/ohkun/ai/demo/forecast/#webpage",
+      "url": "https://ohkun1121-del.github.io/ohkun/ai/demo/forecast/",
+      "name": "仕込み数の予測のデモ（販売数と天気から）｜株式会社O-kun",
+      "description": "過去の販売数・曜日・天気から、来週の販売数と仕込み数の目安を出すデモです。架空の弁当店の8週間分のデータを使い、天気やイベントを変えると予測が変わります。計算はブラウザの中で実際に行い、過去のデータでのずれも示します。",
+      "isPartOf": {
+        "@id": "https://ohkun1121-del.github.io/#website"
+      },
+      "about": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "inLanguage": "ja",
+      "dateModified": "2026-11-29",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ohkun1121-del.github.io/ohkun/assets/img/og/ai-demo.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://ohkun1121-del.github.io/ohkun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI活用支援",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AIのデモ",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "仕込み数の予測",
+          "item": "https://ohkun1121-del.github.io/ohkun/ai/demo/forecast/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="stylesheet" href="../../../assets/css/demo.css">
+<script src="../../../assets/js/main.js" defer></script>
+<script src="../../../assets/js/demo/forecast.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+      <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" decoding="async"></span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="../../../web/">ホームページ制作</a>
+      <a href="../../../ai/" aria-current="page">AI活用支援</a>
+      <a href="../../../company/">会社概要</a>
+      <a href="../../../faq/">よくある質問</a>
+      <a class="gnav-contact" href="../../../#contact">お問い合わせ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igHead" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igHead)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg>
+      </a>
+      <a class="nav-cta" href="../../../#contact">無料相談</a>
+      <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs" aria-label="パンくずリスト">
+        <li><a href="../../../">トップ</a></li><li><a href="../../../ai/">AI活用支援</a></li><li><a href="../../../ai/demo/">AIのデモ</a></li><li aria-current="page">仕込み数の予測</li>
+      </ol>
+      <p class="eyebrow">デモ 06　仕込み数の予測</p>
+      <h1>過去の販売数と天気から、<br><em>仕込み数の目安</em>を出す。</h1>
+      <p class="page-lead">毎日の販売数の記録から、曜日と天気ごとの傾向をつかみ、来週の販売数を予測します。<b>予測にはずれがあるので、幅と過去のずれを一緒に示し、最後の判断は人が行います。</b></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 class="block-title" id="demo-title">操作してみる</h2>
+      <div class="demo-note">
+        <span class="tag">このデモについて</span>
+        <ul>
+          <li>「かもめ弁当」と販売数・天気のデータは<b>すべて架空</b>です（8週間分を計算で作りました）。O-kunの導入実績ではありません。</li>
+          <li>予測は<b>ブラウザの中で実際に計算</b>しています。方法は、曜日・天気・イベントごとの平均を過去のデータから求める簡単なもので、AIにはつないでいません。</li>
+          <li>下の「ずれ」の数字は、この架空のデータで試した結果です。実際のお店のデータでは、もっと大きくずれることがあります。</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <p class="st-title">架空の弁当店の、来週の仕込み数を決める</p>
+          <p class="st-sub">来週の天気とイベントを変えると、予測が変わります</p>
+        </div>
+        <div class="stage-body">
+          <p class="pane-h"><span><span class="step">1</span>　来週の天気予報と、近くのイベント</span></p>
+          <div class="wx" id="fcWx"></div>
+
+          <p class="pane-h" style="margin-top:28px"><span><span class="step">2</span>　販売数の予測（灰色: 直近4週間の実績・濃い灰色は雨の日／青: 来週の予測と幅）</span></p>
+          <div id="fcChart"></div>
+        </div>
+        <div class="stage-cols" style="border-top:1px solid var(--line)">
+            <div>
+              <p class="pane-h"><span><span class="step">3</span>　仕込み数の目安</span></p>
+              <div class="seg" role="group" aria-label="仕込みの考え方">
+                <button type="button" data-policy="safe" aria-pressed="true">売り切れを避ける（幅の上側）</button>
+                <button type="button" data-policy="mid" aria-pressed="false">廃棄を減らす（予測どおり）</button>
+              </div>
+              <div class="scroll-x"><table class="dtbl"><thead><tr><th>曜日</th><th>条件</th><th class="num">予測（食）</th><th class="num">幅（8割）</th><th class="num">仕込み</th></tr></thead><tbody id="fcBody"></tbody><tfoot id="fcFoot"></tfoot></table></div>
+            </div>
+            <div>
+              <p class="pane-h"><span>過去のデータから求めた傾向</span></p>
+              <ul class="meter" id="fcModel"></ul>
+              <p class="small muted" style="margin:14px 0 0">日数の少ない条件（イベントなど）の係数は、当てになりにくい数字です。</p>
+            </div>
+        </div>
+      </div>
+
+      <h3 class="block-title" style="margin-top:56px;font-size:24px">過去2週間で試すと、どれだけずれたか</h3>
+      <div class="keyfacts" id="fcErr"></div>
+      <p class="note" style="margin-top:14px">各日の予測には、その日より前のデータだけを使いました。架空のデータで試した結果で、実際のお店での正しさを示すものではありません。</p>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="real-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">本番では</p>
+        <h2 class="block-title" id="real-title">貴社のデータで試し、<br>当たり具合を見てから使う</h2>
+        <p class="note">予測は外れることがあります。数字は判断の材料として使い、最後に決めるのは現場の方です。</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><span><b>使えるデータを確かめる</b><br>POSレジ・売上の表・日報など、いまある記録から、日ごとの数と条件（天気・行事・特売など）を集めます。</span></li>
+          <li><span><b>過去で試して、ずれを測る</b><br>過去のデータで予測を試し、「いまの決め方」と比べてずれが小さくなるかを数字でお見せします。</span></li>
+          <li><span><b>決め方を現場に合わせる</b><br>売り切れと廃棄のどちらを避けたいかで、仕込みの目安の出し方を変えます。</span></li>
+          <li><span><b>使いながら直す</b><br>実績を足すたびに係数を見直し、季節の変化や新商品に合わせて調整します。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 class="block-title" id="more-title">ほかのデモ</h2>
+      <ul class="demo-more">
+        <li><a href="../../../ai/demo/order/">注文書の読み取り<span>→</span></a></li>
+        <li><a href="../../../ai/demo/estimate/">見積書の下書き<span>→</span></a></li>
+        <li><a href="../../../ai/demo/chat/">ホームページのAIチャット<span>→</span></a></li>
+        <li><a href="../../../ai/demo/phone/">AI電話受付<span>→</span></a></li>
+        <li><a href="../../../ai/demo/search/">社内マニュアルの検索<span>→</span></a></li>
+        <li><a href="../../../ai/demo/training/">AI研修の教材<span>→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>発注や人の配置を、勘だけで決めていませんか</h2>
+        <p>お手元の記録をうかがい、予測に使えるか、どれくらい当たりそうかをお示しします。</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-fill" href="../../../?kind=AI導入支援#contact">無料で相談する<span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-co">
+        <a class="logo" href="../../../" aria-label="株式会社O-kun トップへ">
+          <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" loading="lazy" decoding="async"></span>
+        </a>
+        <p>株式会社O-kun（オークン）<br>徳島県徳島市<br>法人番号 8480001012955</p>
+      </div>
+      <div class="foot-col">
+        <h2>サービス</h2>
+        <ul>
+          <li><a href="../../../web/">ホームページ制作・運用</a></li>
+          <li><a href="../../../web/samples/">ホームページの制作見本</a></li>
+          <li><a href="../../../ai/">AI導入支援・コンサルティング・研修</a></li>
+          <li><a href="../../../ai/demo/">AIのデモ</a></li>
+          <li><a href="../../../ai/subsidy/">補助金を使ったAI導入</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>会社情報</h2>
+        <ul>
+          <li><a href="../../../company/">会社概要</a></li>
+          <li><a href="../../../faq/">よくある質問</a></li>
+          <li><a href="../../../column/">コラム</a></li>
+          <li><a href="../../../#contact">お問い合わせ</a></li>
+          <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>SNS</h2>
+        <ul>
+          <li><a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igFoot" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igFoot)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span>株式会社O-kun｜徳島県徳島市のホームページ制作・AI導入支援</span>
+      <span>© 2025–2026 O-kun Inc.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

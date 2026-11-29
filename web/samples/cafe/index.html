@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こもれび食堂（架空）｜ホームページの制作見本｜株式会社O-kun</title>
+<meta name="description" content="株式会社O-kunが作ったホームページの制作見本です。架空の定食屋「こもれび食堂」のサイトで、お品書き・営業時間・アクセス・予約の案内をスマートフォンでも見やすくまとめています。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "こもれび食堂（制作見本・架空のお店）",
+  "description": "株式会社O-kunの制作見本のための架空のお店です。",
+  "servesCuisine": "定食",
+  "address": {"@type": "PostalAddress", "addressRegion": "徳島県", "addressLocality": "徳島市", "addressCountry": "JP"},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "15:00"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f6f1e8;--paper:#fffdf8;--ink:#2b2a26;--green:#2f4a3a;--terra:#b0542f;--sub:#5a564d;--line:#e3d9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
+.okun-bar a{color:#9fc0ff;font-weight:700}
+.w{width:min(calc(100% - 40px),1120px);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(246,241,232,.95);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.logo{font-size:20px;font-weight:700;color:var(--green);text-decoration:none;letter-spacing:.1em}
+nav{display:flex;align-items:center;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--terra)}
+nav .rsv{padding:8px 18px;border-radius:99px;background:var(--green);color:#fff}
+.hero{padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.kicker{margin:0 0 14px;color:var(--terra);font-size:14px;font-weight:700;letter-spacing:.06em}
+h1{margin:0 0 18px;color:var(--green);font-size:clamp(32px,4.2vw,50px);line-height:1.4;letter-spacing:.02em}
+.lead{margin:0 0 26px;color:var(--sub);font-size:16.5px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:2px solid var(--green);font-weight:700;text-decoration:none}
+.b.fill{background:var(--green);color:#fff}
+.b.line{color:var(--green)}
+.hours-mini{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+.hours-mini b{color:var(--ink)}
+.hero-photo{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#e9e0d0}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.news{background:var(--green);color:#fff}
+.news .w{display:flex;flex-wrap:wrap;gap:4px 18px;padding:14px 0;font-size:15px}
+.news b{color:#f3c9a8}
+section{padding:80px 0}
+h2{margin:0 0 10px;color:var(--green);font-size:30px;letter-spacing:.04em}
+.h2s{margin:0 0 36px;color:var(--sub)}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.about-photo{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#e9e0d0}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.points{margin:0;padding:0;list-style:none}
+.points li{padding:18px 0;border-bottom:1px solid var(--line)}
+.points li:first-child{padding-top:0}
+.points b{display:block;margin-bottom:4px;color:var(--terra);font-size:18px}
+.points span{color:var(--sub);font-size:15px}
+.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+.card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.card .ph{aspect-ratio:4/3;background:#e9e0d0}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card div{padding:16px 18px 18px}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:18px}
+.card h3 b{color:var(--terra);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.item{display:flex;align-items:baseline;gap:12px;margin:0;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item span{flex:1}
+.item small{display:block;color:var(--sub);font-size:13px}
+.item b{font-variant-numeric:tabular-nums;color:var(--terra);font-size:17px;white-space:nowrap}
+.note{margin:18px 0 0;color:var(--sub);font-size:13px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:30%;color:var(--sub);font-weight:500}
+.ext{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#e9e0d0}
+.ext img{width:100%;height:100%;object-fit:cover}
+.map-note{margin:10px 0 0;color:var(--sub);font-size:13px}
+.faq-w{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--green)}
+details p{margin:0 0 16px;color:var(--sub)}
+.reserve{text-align:center;background:var(--green);color:#fff}
+.reserve h2{color:#fff}
+.reserve p{margin:0 auto 26px;max-width:560px;color:#dfe8e1}
+.reserve .b{border-color:#fff;background:#fff;color:var(--green)}
+@media(min-width:400px){.nw{white-space:nowrap}}
+footer{padding:32px 0 48px;color:var(--sub);font-size:13px;text-align:center}
+@media(max-width:900px){
+  nav a:not(.rsv){display:none}
+  .hero{padding:24px 0 44px}
+  .hero .w,.about,.info{grid-template-columns:1fr;gap:28px}
+  .hero-photo{order:-1;aspect-ratio:16/11}
+  .cards{grid-template-columns:1fr;gap:18px}
+  .card{display:grid;grid-template-columns:48% 1fr;align-items:center}
+  .card .ph{margin:8px 0 8px 8px;padding:0;border-radius:9px;overflow:hidden}
+  .card div{padding:14px 14px 14px 16px}
+  .card h3{flex-direction:column;gap:0;font-size:16px}
+  .menu-list{grid-template-columns:1fr}
+  section{padding:56px 0}
+  h2{font-size:25px}
+  .h2s{margin-bottom:26px}
+}
+</style>
+</head>
+<body>
+<div class="okun-bar"><span>株式会社O-kunの制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#top">こもれび食堂</a>
+    <nav aria-label="メニュー"><a href="#menu">お品書き</a><a href="#info">営業時間・アクセス</a><a href="#faq">よくある質問</a><a class="rsv" href="#reserve">ご予約</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="w">
+      <div>
+        <p class="kicker">徳島市の小さな定食屋</p>
+        <h1>毎日の、<br><span class="nw">ちょうどいいごはん。</span></h1>
+        <p class="lead">県内の野菜と、毎朝とるだしでつくる日替わりの定食。おひとりでも、お子さま連れでも、気軽にお立ち寄りください。</p>
+        <div class="btns"><a class="b fill" href="#menu">お品書きを見る</a><a class="b line" href="#reserve">席を予約する</a></div>
+        <p class="hours-mini"><span><b>営業</b> 11:00〜15:00</span><span><b>定休</b> 水・日</span><span><b>駐車場</b> 3台</span></p>
+      </div>
+      <div class="hero-photo"><img src="img/hero.jpg" alt="木のお盆にのった日替わり定食（ぶり大根・ごはん・みそ汁・小鉢）" width="1600" height="1200" fetchpriority="high"></div>
+    </div>
+  </div>
+
+  <div class="news" aria-label="お知らせ">
+    <div class="w"><b>お知らせ</b><span>12月の日替わりは「ぶり大根」。年末年始のお休みは12月30日〜1月3日です。</span></div>
+  </div>
+
+  <section aria-labelledby="pt">
+    <div class="w about">
+      <div class="about-photo"><img src="img/interior.jpg" alt="木のカウンターがある小さな店内" width="1600" height="1000" loading="lazy"></div>
+      <div>
+        <h2 id="pt">こもれび食堂のこと</h2>
+        <p class="h2s">はじめての方に知っておいてほしい、3つのこと。</p>
+        <ul class="points">
+          <li><b>野菜は県内の農家さんから</b><span>季節の野菜を、近くの農家さんから仕入れています。</span></li>
+          <li><b>だしは毎朝とります</b><span>みそ汁も煮物も、朝にとっただしでつくります。</span></li>
+          <li><b>おひとりでも入りやすく</b><span>カウンター8席とテーブル3卓。お子さまの椅子もあります。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="mt">
+    <div class="w">
+      <h2 id="mt">お品書き</h2>
+      <p class="h2s">定食には、ごはん・みそ汁・小鉢が付きます。ごはんの大盛りは無料です。</p>
+      <div class="cards">
+        <article class="card"><div class="ph"><img src="img/dish-fish.jpg" alt="焼き魚定食" width="1200" height="900" loading="lazy"></div><div><h3>焼き魚定食<b>1,000円</b></h3><p>季節の魚を、塩焼きで。</p></div></article>
+        <article class="card"><div class="ph"><img src="img/dish-karaage.jpg" alt="鶏の唐揚げ定食" width="1200" height="900" loading="lazy"></div><div><h3>唐揚げ定食<b>950円</b></h3><p>しょうが醤油の下味で、外はかりっと。</p></div></article>
+        <article class="card"><div class="ph"><img src="img/dish-sweets.jpg" alt="おやつセット（季節の甘味とお茶）" width="1200" height="900" loading="lazy"></div><div><h3>おやつセット<b>600円</b></h3><p>14時から。季節の甘味とお茶。</p></div></article>
+      </div>
+      <div class="menu-list">
+        <p class="item"><span>日替わり定食<small>その日の仕入れで決まる主菜</small></span><b>900円</b></p>
+        <p class="item"><span>野菜たっぷり定食<small>肉・魚を使わない日替わり</small></span><b>900円</b></p>
+        <p class="item"><span>こども定食<small>小学生まで</small></span><b>600円</b></p>
+        <p class="item"><span>お弁当（持ち帰り）<small>日替わり・唐揚げ。前日までにご予約を</small></span><b>800円〜</b></p>
+      </div>
+      <p class="note">価格はすべて税込です（制作見本のための架空の価格です）。</p>
+    </div>
+  </section>
+
+  <section id="info" aria-labelledby="it">
+    <div class="w">
+      <h2 id="it">営業時間・アクセス</h2>
+      <p class="h2s">お車の方は、お店の前の駐車場（3台）をお使いください。</p>
+      <div class="info">
+        <table>
+          <tr><th>営業時間</th><td>11:00〜15:00（ラストオーダー14:30）</td></tr>
+          <tr><th>定休日</th><td>水曜日・日曜日</td></tr>
+          <tr><th>住所</th><td>徳島県徳島市〇〇町1-2（架空）</td></tr>
+          <tr><th>駐車場</th><td>3台（満車のときは近くのコインパーキングへ）</td></tr>
+          <tr><th>お支払い</th><td>現金・QRコード決済</td></tr>
+        </table>
+        <div>
+          <div class="ext"><img src="img/exterior.jpg" alt="のれんがかかった店の入口" width="1200" height="900" loading="lazy"></div>
+          <p class="map-note">実際の制作では、ここにGoogleマップを埋め込み、地図アプリで開けるようにします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="faq" aria-labelledby="ft">
+    <div class="w faq-w">
+      <h2 id="ft">よくある質問</h2>
+      <details><summary>持ち帰りはできますか？</summary><p>日替わり定食と唐揚げは、お弁当にしてお持ち帰りいただけます。前日までのご予約がおすすめです。</p></details>
+      <details><summary>子ども連れでも大丈夫ですか？</summary><p>はい。お子さまの椅子と取り皿をご用意しています。</p></details>
+      <details><summary>貸し切りはできますか？</summary><p>定休日の夜に限り、10名さまから承ります。ご相談ください。</p></details>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="rt">
+    <div class="w">
+      <h2 id="rt">ご予約</h2>
+      <p>お席の予約は、お電話かInstagramのメッセージで承ります。架空のお店のため、番号とアカウントは載せていません。</p>
+      <a class="b" href="#top">ページの先頭へ</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>こもれび食堂（架空のお店）｜制作見本: 株式会社O-kun</p>
+</footer>
+</body>
+</html>

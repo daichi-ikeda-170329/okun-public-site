@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hair salon tone（架空）｜ホームページの制作見本｜株式会社O-kun</title>
+<meta name="description" content="株式会社O-kunが作ったホームページの制作見本です。架空の美容室「tone」のサイトで、メニューと料金・スタイル・スタイリスト・はじめての方への案内・予約の流れをまとめています。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f4f2ef">
+<link rel="icon" href="../../../assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "hair salon tone（制作見本・架空のお店）",
+  "description": "株式会社O-kunの制作見本のための架空のお店です。",
+  "address": {"@type": "PostalAddress", "addressRegion": "徳島県", "addressLocality": "徳島市", "addressCountry": "JP"},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "19:00"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f4f2ef;--ink:#1d1c1b;--sub:#5d5955;--line:#dcd6d0;--rose:#9c6c70;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center;letter-spacing:0}
+.okun-bar a{color:#9fc0ff;font-weight:700}
+.w{width:min(calc(100% - 40px),1120px);margin:auto}
+.en{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:10;background:rgba(244,242,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:30px;text-decoration:none}
+nav{display:flex;align-items:center;gap:28px;font-size:13px;color:var(--sub)}
+nav a{text-decoration:none}
+nav .book{padding:9px 20px;border:1px solid var(--ink);color:var(--ink)}
+.hero{padding:24px 0 88px}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero .big{margin:0;font-size:clamp(80px,12vw,150px);line-height:.9}
+.hero h1{margin:24px 0 16px;font-size:clamp(24px,2.8vw,34px);font-weight:500;line-height:1.6;word-break:auto-phrase}
+.hero p{margin:0 0 28px;color:var(--sub)}
+.hero .cta{display:inline-block;padding:14px 34px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px}
+.hero-photo{aspect-ratio:4/5;overflow:hidden;background:#e4dfda}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:18px;margin:0 0 36px}
+.sh .en{font-size:44px;line-height:1}
+.sh h2{margin:0;font-size:15px;font-weight:500;color:var(--sub)}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.styles figure{margin:0}
+.styles .ph{aspect-ratio:3/4;overflow:hidden;background:#e4dfda}
+.styles img{width:100%;height:100%;object-fit:cover}
+.styles figcaption{margin-top:10px;font-size:14px;color:var(--sub)}
+.styles figcaption b{display:block;color:var(--ink);font-weight:700}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.row{display:flex;justify-content:space-between;gap:16px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--sub);font-size:13px}
+.row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools{aspect-ratio:4/3;overflow:hidden;background:#e4dfda}
+.tools img{width:100%;height:100%;object-fit:cover}
+.note{margin:18px 0 0;color:var(--sub);font-size:13px}
+.staff{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.st{display:grid;grid-template-columns:84px 1fr;gap:20px;padding:26px;background:var(--paper);border:1px solid var(--line)}
+.mono{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--bg);font-size:36px;color:var(--rose)}
+.st h3{margin:0 0 2px;font-size:18px}
+.st .role{margin:0 0 8px;color:var(--rose);font-size:13px}
+.st p{margin:0;color:var(--sub);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f;padding:0;margin:0;list-style:none}
+.flow li{padding:0 22px 0 0;counter-increment:f}
+.flow li+li{padding-left:22px;border-left:1px solid var(--line)}
+.flow li::before{content:"0" counter(f);display:block;margin-bottom:8px;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--rose)}
+.flow b{display:block;margin-bottom:4px}
+.flow p{margin:0;color:var(--sub);font-size:14px}
+.access{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.access .ph{aspect-ratio:16/10;overflow:hidden;background:#e4dfda}
+.access .ph img{width:100%;height:100%;object-fit:cover}
+dl{margin:0;display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+dt{color:var(--sub)}
+.map-note{margin:10px 0 0;color:var(--sub);font-size:13px}
+.cta-b{text-align:center;background:var(--ink);color:#fff;border:0}
+.cta-b .en{font-size:48px;margin:0}
+.cta-b p{margin:10px auto 28px;max-width:520px;color:#cfcac5}
+.cta-b a{display:inline-block;padding:14px 38px;border:1px solid #fff;text-decoration:none}
+footer{padding:32px 0 48px;text-align:center;color:var(--sub);font-size:12px}
+@media(max-width:900px){
+  nav a:not(.book){display:none}
+  .hero{padding:8px 0 56px}
+  .hero .w,.menu-grid,.access,.staff{grid-template-columns:1fr;gap:28px}
+  .hero-photo{aspect-ratio:4/3}
+  .hero-photo img{object-position:center 60%}
+  .styles{grid-template-columns:repeat(3,1fr);gap:10px}
+  .styles figcaption{font-size:12px}
+  .flow{grid-template-columns:1fr 1fr;gap:24px 0}
+  .flow li:nth-child(3){padding-left:0;border-left:0}
+  .st{grid-template-columns:64px 1fr;gap:14px;padding:18px}
+  .mono{width:64px;height:64px;font-size:28px}
+  section{padding:60px 0}
+  .sh .en{font-size:36px}
+}
+@media(max-width:560px){.hero-photo{aspect-ratio:1}}
+</style>
+</head>
+<body>
+<div class="okun-bar"><span>株式会社O-kunの制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
+
+<header>
+  <div class="w">
+    <a class="logo en" href="#top">tone</a>
+    <nav aria-label="メニュー"><a href="#style">Style</a><a href="#menu">Menu</a><a href="#first">First visit</a><a href="#access">Access</a><a class="book" href="#reserve">ご予約</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="w">
+      <div>
+        <p class="big en">tone</p>
+        <h1>髪と、時間を、整える。</h1>
+        <p>スタイリスト2人の小さな美容室です。おひとりずつ、最初から最後まで同じスタイリストが担当します。</p>
+        <a class="cta" href="#reserve">ご予約はこちら</a>
+      </div>
+      <div class="hero-photo"><img src="img/hero.jpg" alt="白を基調にした明るい美容室の店内" width="1200" height="1500" fetchpriority="high"></div>
+    </div>
+  </div>
+
+  <section id="style" aria-labelledby="sy">
+    <div class="w">
+      <div class="sh"><span class="en">Style</span><h2 id="sy">スタイル</h2></div>
+      <div class="styles">
+        <figure><div class="ph"><img src="img/style-1.jpg" alt="ショートボブの後ろ姿" width="900" height="1200" loading="lazy"></div><figcaption><b>ショートボブ</b>朝の手入れが短く済む形に</figcaption></figure>
+        <figure><div class="ph"><img src="img/style-2.jpg" alt="ゆるいウェーブのロングヘアの後ろ姿" width="900" height="1200" loading="lazy"></div><figcaption><b>ゆるいウェーブ</b>やわらかい色と動き</figcaption></figure>
+        <figure><div class="ph"><img src="img/style-3.jpg" alt="短く整えたメンズの髪型を横から" width="900" height="1200" loading="lazy"></div><figcaption><b>メンズショート</b>えり足をすっきり</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="m">
+    <div class="w">
+      <div class="sh"><span class="en">Menu</span><h2 id="m">メニューと料金</h2></div>
+      <div class="menu-grid">
+        <div>
+          <p class="row"><span>カット<small>シャンプー・ブロー込み</small></span><b>4,400円</b></p>
+          <p class="row"><span>カット＋カラー</span><b>9,900円〜</b></p>
+          <p class="row"><span>カット＋パーマ</span><b>11,000円〜</b></p>
+          <p class="row"><span>カラー（リタッチ）<small>根元から2cmまで</small></span><b>5,500円</b></p>
+          <p class="row"><span>トリートメント</span><b>3,300円</b></p>
+          <p class="row"><span>学生カット<small>高校生まで</small></span><b>3,300円</b></p>
+          <p class="note">価格はすべて税込です。髪の長さと量により変わる場合は、施術の前にお伝えします（制作見本のための架空の価格です）。</p>
+        </div>
+        <div class="tools"><img src="img/tools.jpg" alt="はさみとくしなどの道具" width="1200" height="900" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first" aria-labelledby="f">
+    <div class="w">
+      <div class="sh"><span class="en">First visit</span><h2 id="f">はじめての方へ</h2></div>
+      <ol class="flow">
+        <li><b>ご予約</b><p>Webの予約ページから、メニューと日時を選びます。</p></li>
+        <li><b>カウンセリング</b><p>なりたい髪型と、ふだんの手入れをうかがいます。</p></li>
+        <li><b>施術</b><p>同じスタイリストが最後まで担当します。</p></li>
+        <li><b>お手入れの説明</b><p>家での乾かし方と、次に来る目安をお伝えします。</p></li>
+      </ol>
+      <div class="staff" style="margin-top:48px">
+        <div class="st"><span class="mono en" aria-hidden="true">M</span><div><h3>みなみ</h3><p class="role">代表・スタイリスト（架空）</p><p>朝の手入れが短く済む、扱いやすいカットが得意です。</p></div></div>
+        <div class="st"><span class="mono en" aria-hidden="true">K</span><div><h3>かなで</h3><p class="role">スタイリスト（架空）</p><p>肌の色に合うカラーを一緒に選びます。白髪ぼかしもご相談ください。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="a">
+    <div class="w">
+      <div class="sh"><span class="en">Access</span><h2 id="a">営業時間・アクセス</h2></div>
+      <div class="access">
+        <dl>
+          <dt>営業時間</dt><dd>10:00〜19:00（最終受付はカット18:00・カラー17:00）</dd>
+          <dt>定休日</dt><dd>月曜日・第3火曜日</dd>
+          <dt>住所</dt><dd>徳島県徳島市〇〇町3-4（架空）</dd>
+          <dt>駐車場</dt><dd>2台（お店の裏）</dd>
+          <dt>お支払い</dt><dd>現金・クレジットカード・QRコード決済</dd>
+        </dl>
+        <div>
+          <div class="ph"><img src="img/interior.jpg" alt="窓辺のシャンプー台" width="1600" height="1000" loading="lazy"></div>
+          <p class="map-note">実際の制作では、ここにGoogleマップを埋め込みます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-b" id="reserve" aria-labelledby="r">
+    <div class="w">
+      <p class="en" id="r">Reservation</p>
+      <p>ご予約はWebの予約ページから24時間受け付けます。架空のお店のため、この見本では予約ページにはつながりません。</p>
+      <a href="#top">ページの先頭へ</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>hair salon tone（架空のお店）｜制作見本: 株式会社O-kun</p>
+</footer>
+</body>
+</html>
