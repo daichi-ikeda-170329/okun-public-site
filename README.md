@@ -106,8 +106,8 @@ AI導入でつくるものを、訪問者が操作して確かめられるよう
 - Search Console: 公式トップのプロパティで管理している。`sitemap.xml` を送信済み。ページを増やしたら再送信する
 - 構造化データ: 全ページに Organization（会社）と BreadcrumbList（パンくず）、ページに応じて Service（料金付き）・FAQPage・AboutPage を入れている。Google の[リッチリザルト テスト](https://search.google.com/test/rich-results)で確かめられる
 - `llms.txt`: ChatGPT などの AI アシスタントが公式情報を拾いやすいように置いている。ページの内容を変えたら合わせて直す
-- サイトのアイコン（ファビコン）とサイト名: Google はドメインの一番上（`https://ohkun1121-del.github.io/`）のページから読み取り、`/ohkun/` の下のページの指定は使わない。そのため、ドメイン直下に案内ページ（公開元 `ohkun1121-del/ohkun1121-del.github.io`）を置き、そこでアイコンとサイト名「株式会社O-kun」を指定する。中身と手順は会社情報リポジトリの `sites/okun-root-site/` にある
-- `robots.txt` もドメイン直下にしか置けないため、上の案内ページのリポジトリに置く。このリポジトリには置かない
+- サイトのアイコン（ファビコン）とサイト名: Google はドメインの一番上（`https://ohkun1121-del.github.io/`）のページから読み取り、`/ohkun/` の下のページの指定は使わない。ドメイン直下（公開元 `ohkun1121-del/ohkun1121-del.github.io`）は、このサイト `/ohkun/` へすぐ移動するページにしてある（2026-11-29 改め。独立した案内ページだと検索結果の一番上に案内ページが出たため）。Google は移動先をたどるので、アイコンとサイト名はこのサイトのトップの指定から読まれる。中身と手順は会社情報リポジトリの `sites/okun-root-site/` にある
+- `robots.txt` もドメイン直下にしか置けないため、上のドメイン直下のリポジトリに置く。このリポジトリには置かない
 - 構造化データの WebSite は、どのページもドメイン直下（`https://ohkun1121-del.github.io/`）を指す
 
 ## 完成度の基準
