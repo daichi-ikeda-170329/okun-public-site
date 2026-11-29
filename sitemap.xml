@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ohkun1121-del.github.io/ohkun/</loc>
-  </url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/web/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/ai/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/ai/subsidy/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/company/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/faq/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ohkun1121-del.github.io/ohkun/privacy/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
