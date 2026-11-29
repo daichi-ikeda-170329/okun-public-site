@@ -45,6 +45,7 @@ h1,h2,h3{
   text-wrap:balance;
   word-break:auto-phrase;
 }
+.keep-together{white-space:nowrap}
 .wrap{width:min(calc(100% - 64px),var(--max));margin:auto}
 .sec{padding:84px 0}
 .sec.alt{background:var(--soft)}
@@ -464,6 +465,7 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
 @media(max-width:780px){
   .page-hero{padding:104px 0 44px}
   .page-hero h1{font-size:clamp(30px,8.4vw,40px)}
+  .page-hero .desktop-break{display:none}
   .page-lead{font-size:16px}
   .split{grid-template-columns:1fr}
   .split>*,.split>*:nth-child(2n){padding:28px 0;border-left:0}
@@ -474,7 +476,10 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
   .notice-wrap{padding-bottom:68px}
   .faq summary{font-size:16px;padding-right:36px}
   .cta-band{padding:56px 0}
-  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .foot-co,.foot-grid>.foot-col:last-child{grid-column:1/-1}
+  .foot-col li{margin-bottom:0}
+  .foot-col a:not(.ig){display:flex;align-items:center;min-height:36px;padding:6px 0;line-height:1.5}
   .tbl tbody th{width:38%}
 }
 
@@ -514,7 +519,7 @@ ol.timeline{margin:0;padding:0;list-style:none}
 .m-cta{display:none}
 @media(max-width:780px){
   .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,247,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s ease}
-  .m-cta.hide{transform:translateY(110%)}
+  .m-cta.hide{transform:translateY(110%);visibility:hidden}
   .m-cta a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;border-radius:7px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
   .m-cta small{color:#c8d4e5;font-size:12px;font-weight:500}
   body.has-mcta footer{padding-bottom:96px}
@@ -565,6 +570,7 @@ ol.timeline{margin:0;padding:0;list-style:none}
 .fn{margin-left:2px;color:var(--blue);font-size:12px;text-decoration:none!important;vertical-align:2px}
 .article ol.sources{border-top:1px solid var(--line)}
 .article ol.sources li{font-size:14px;color:var(--sub)}
+.article ol.sources a{white-space:nowrap}
 .article-date{margin:22px 0 0;color:var(--sub);font-size:14px}
 .col-list{border-top:2px solid var(--navy)}
 .col-item{padding:28px 0;border-bottom:1px solid var(--line)}

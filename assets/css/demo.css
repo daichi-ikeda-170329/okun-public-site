@@ -185,7 +185,8 @@ mark{background:#dfe9fb;color:inherit;padding:0 1px;border-radius:2px}
   .site-mock .sm-hero{padding:22px 18px 18px}
   .site-mock .sm-hero h3{font-size:21px}
   .chat{position:relative;right:auto;bottom:auto;width:auto;height:520px;margin:0 12px;box-shadow:0 6px 18px rgba(21,34,56,.1)}
-  .transcript{height:360px}
+  .transcript{height:auto;min-height:132px;max-height:360px}
+  .transcript .empty{min-height:132px;padding:16px}
   .wx{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pair{grid-template-columns:1fr}
   .pair>div,.pair>div+div{padding:20px 0;border-left:0}

@@ -80,7 +80,7 @@
       ],
     },
   ];
-  
+
   var LOGS = [
     { time: "08:12", ch: "電話", who: "40代・女性", topic: "新規予約", summary: "検診とクリーニング。来週火曜10:00で登録", status: "完了" },
     { time: "08:40", ch: "Web", who: "—", topic: "問い合わせ", summary: "土曜の診療時間と駐車場", status: "完了" },
@@ -93,7 +93,7 @@
     { time: "14:02", ch: "電話", who: "40代・男性", topic: "キャンセル", summary: "本日16:00をキャンセル。再予約は後日", status: "完了" },
     { time: "15:36", ch: "電話", who: "20代・女性", topic: "詰め物が取れた", summary: "痛みなし。今週中の予約希望", status: "折り返し待ち" },
   ];
-  
+
 
   var FIELDS = [['purpose', '用件'], ['detail', '内容'], ['wish', '希望'], ['slot', '予約の枠'], ['name', 'お名前'], ['tel', '連絡先'], ['action', 'AIの対応']];
   var pick = document.getElementById('callPick');
