@@ -12,7 +12,7 @@
   --blue:#245fca;
   --blue-dark:#184a9e;
   --max:1200px;
-  --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;
   --en:"Manrope","Helvetica Neue",Arial,sans-serif;
 }
 
@@ -757,3 +757,141 @@ p,li,dd,td,th,summary,.page-lead,.note{text-wrap:pretty}
   .gnav.open a[aria-current="page"]::after{bottom:-1px}
 }
 @media(max-width:780px){.tbl.lead-col td.num{text-align:left}}
+
+/* ===== 文字の大きさ（2026-11-29 改め） =====
+   パソコンで見たときに大きすぎたため、一般的な会社のサイトと同じくらいの大きさにそろえる。
+   本文 16px、大見出し 48px まで、各段の見出し 36px まで。ここより前の指定より後に置いて、こちらを優先する */
+body{font-size:16px;line-height:1.85}
+h1,.hero h1{font-size:clamp(34px,3.8vw,48px);line-height:1.3;letter-spacing:-.03em}
+.h1-kicker{font-size:14px;margin-bottom:16px}
+.hero{padding-top:118px}
+.hero-lead{font-size:16.5px;line-height:1.9;margin-top:24px}
+.page-hero{padding:118px 0 48px}
+.page-hero h1,.page-hero.has-visual h1{margin-top:16px;font-size:clamp(28px,2.9vw,38px);line-height:1.4;letter-spacing:-.025em}
+.page-lead{font-size:16px;line-height:1.9;margin-top:20px}
+.sec{padding:76px 0}
+.sec h2.title{margin-top:16px;font-size:clamp(26px,2.6vw,34px);line-height:1.4;letter-spacing:-.025em}
+.sec-lead{font-size:16px;line-height:1.85}
+.sec-head{margin-bottom:40px}
+.mission h2{font-size:clamp(24px,2.4vw,30px);line-height:1.6;letter-spacing:-.02em}
+.mission .wrap>div p{font-size:16px;line-height:1.95}
+.speed-head h2,.ct-copy h2{margin-top:16px;font-size:clamp(26px,2.6vw,34px);line-height:1.45;letter-spacing:-.025em}
+.speed-head{margin-bottom:44px}
+.feature{padding:44px 0}
+.feature h3{margin:14px 0 18px;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}
+.card h3{font-size:20px}
+.tl h3{margin-top:18px;font-size:18px}
+.co-copy h3{font-size:clamp(20px,2vw,26px)}
+.founder .nm{font-size:19px}
+.prose>h2,.block-title{font-size:clamp(22px,2.2vw,28px);line-height:1.5;letter-spacing:-.02em}
+.prose h3,.split h3,.sample h3,.col-item h3,.proof-k,.demo-item h3{font-size:19px}
+.faq-group h2{font-size:21px}
+.faq summary{font-size:16px}
+.cta-band{padding:60px 0}
+.cta-band h2{font-size:clamp(21px,2.2vw,26px)}
+.keyfacts .v{font-size:32px}
+.price-row b{font-size:28px}
+.fact p{font-size:16px}
+.fact p small{font-size:13px}
+.hero-side-fact p{font-size:16px}
+.article h2{margin-top:48px;font-size:clamp(21px,2vw,24px);letter-spacing:-.015em}
+.article h3{font-size:18px}
+.article p{font-size:16px;line-height:1.95}
+.article>ul>li,.article>ol>li{font-size:15.5px}
+.notice p b{font-size:16px}
+.form-ok h3{font-size:20px}
+@media(max-width:780px){
+  h1,.hero h1{font-size:clamp(30px,8.4vw,36px)}
+  .hero{padding-top:92px}
+  .page-hero{padding:96px 0 40px}
+  .page-hero h1,.page-hero.has-visual h1{font-size:clamp(24px,6.8vw,28px)}
+  .sec{padding:60px 0}
+  .sec h2.title,.mission h2,.speed-head h2,.ct-copy h2{font-size:clamp(22px,6.2vw,25px)}
+  .prose>h2,.block-title{font-size:21px}
+  .feature h3{font-size:22px}
+  .price-row b{font-size:25px}
+  .keyfacts .v{font-size:28px}
+  .article h2{font-size:20px}
+  .cta-band{padding:48px 0}
+}
+@media(max-width:360px){
+  h1,.hero h1{font-size:28px}
+  .page-hero h1,.page-hero.has-visual h1{font-size:23px}
+  .sec h2.title,.mission h2,.speed-head h2,.ct-copy h2{font-size:21px}
+}
+
+/* ===== ヘッダーのサブメニュー（2026-11-29） ===== */
+.gnav{align-items:center;gap:28px}
+.gnav-item{position:relative}
+.gnav-sub{display:none;position:absolute;left:-14px;top:100%;z-index:60;min-width:300px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.gnav-item:hover .gnav-sub,.gnav-item:focus-within .gnav-sub{display:grid}
+.gnav .gnav-sub a{display:block;padding:10px 12px;border-radius:6px;color:var(--ink);font-weight:700;line-height:1.5}
+.gnav .gnav-sub a::after{content:none}
+.gnav .gnav-sub a:hover,.gnav .gnav-sub a[aria-current="page"]{background:var(--soft);color:var(--ink)}
+.gnav-sub b{display:block;font-size:14px}
+.gnav-sub span{display:block;margin-top:2px;color:var(--sub);font-size:12.5px;font-weight:400}
+@media(max-width:780px){
+  .gnav.open{max-height:calc(100vh - 68px);overflow-y:auto;padding-bottom:24px}
+  .gnav.open .gnav-item{border-bottom:1px solid var(--line)}
+  .gnav.open .gnav-item>.gnav-top{display:block;border-bottom:0;padding-bottom:6px}
+  .gnav.open .gnav-sub{display:grid;position:static;min-width:0;padding:0 0 10px 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  .gnav.open .gnav-sub a{padding:9px 0;border-bottom:0;border-radius:0;color:#46566c;font-size:14.5px}
+  .gnav.open .gnav-sub a:hover,.gnav.open .gnav-sub a[aria-current="page"]{background:transparent;color:var(--blue)}
+  .gnav.open .gnav-sub span{display:none}
+}
+
+/* ===== 「あわせて見る」の案内（ページの終わりから、次のページへ） ===== */
+.next-sec{background:var(--paper);border-top:1px solid var(--line)}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.guide a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid var(--line);border-radius:8px;background:var(--paper);transition:border-color .2s}
+.guide a:hover{border-color:var(--blue)}
+.guide a:hover .g-t{color:var(--blue)}
+.guide .g-k{color:var(--blue);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.guide .g-t{color:var(--ink);font-size:16.5px;font-weight:700;line-height:1.55}
+.guide .g-d{color:var(--sub);font-size:14px;line-height:1.8}
+.guide-more{margin:18px 0 0;font-size:14.5px}
+.sec.alt .guide a,.next-sec.alt .guide a{background:var(--paper)}
+@media(max-width:1020px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.guide{grid-template-columns:1fr;gap:12px}.guide a{padding:16px 18px}}
+
+/* トップの「見て、触って、確かめる」を3つに */
+.proof.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1020px){.proof.three{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){.proof.three{grid-template-columns:1fr}}
+.card-more{margin:18px 0 0;font-size:14.5px}
+@media(max-width:780px){
+  .gnav.open{align-items:stretch}
+  .gnav.open>a,.gnav.open .gnav-top{text-align:left}
+  .gnav.open .gnav-top[aria-current="page"]::after{display:none}
+  .gnav.open .gnav-top[aria-current="page"]{color:var(--blue)}
+}
+.guide .g-t{text-wrap:balance;word-break:auto-phrase}
+.guide .g-d{text-wrap:pretty}
+/* スマホ: 1行に1つだけ置いたリンクは、押せる高さを 44px 以上にする */
+@media(max-width:780px){
+  p>a.text-link:only-child,.card-more a,.guide-more a,.sv-links a,.hero-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* ===== リンクの見た目（2026-11-30 改め） =====
+   文の中のリンク: 青い太い下線ではなく、濃い紺の文字に細く淡い下線。
+   1つずつ置いたリンク（「デモを見る」「詳細を見る」など）: サイトのボタンと同じ形の、小さな枠のボタン */
+.prose a,.text-link,.faq .ans a,.form-consent a,.article p a,.article td a,.article li a{
+  color:var(--blue-dark);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:rgba(36,95,202,.35);
+  text-underline-offset:4px;
+  transition:color .2s,text-decoration-color .2s;
+}
+.prose a:hover,.text-link:hover,.faq .ans a:hover,.form-consent a:hover,.article p a:hover,.article td a:hover,.article li a:hover{color:var(--blue);text-decoration-color:currentColor}
+.link-row{display:flex;flex-wrap:wrap;gap:8px}
+p.link-row{margin-top:18px}
+li .link-row{margin-top:10px}
+a.link-chip,.prose a.link-chip,.article a.link-chip,.split .more{
+  display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;
+  border:1px solid #cbd6e4;border-radius:6px;background:var(--paper);
+  color:var(--navy);font-size:14px;font-weight:700;line-height:1.4;letter-spacing:.02em;
+  text-decoration:none;transition:border-color .2s,color .2s;
+}
+a.link-chip:hover,.prose a.link-chip:hover,.article a.link-chip:hover,.split .more:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:780px){a.link-chip,.prose a.link-chip,.split .more{min-height:44px}}

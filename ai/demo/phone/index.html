@@ -93,8 +93,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=optional"></noscript>
 <link rel="stylesheet" href="../../../assets/css/style.css">
 <link rel="stylesheet" href="../../../assets/css/demo.css">
 <script src="../../../assets/js/main.js" defer></script>
@@ -108,10 +108,26 @@
       <span class="logo-lockup"><img src="../../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" decoding="async"></span>
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
-      <a href="../../../web/">ホームページ制作</a>
-      <a href="../../../ai/" aria-current="page">AI活用支援</a>
-      <a href="../../../company/">会社概要</a>
-      <a href="../../../faq/">よくある質問</a>
+      <div class="gnav-item">
+        <a class="gnav-top" href="../../../web/">ホームページ制作</a>
+        <div class="gnav-sub">
+          <a href="../../../web/"><b>制作・運用と料金</b><span>初期5万円・月額1万円。デモを先にお見せします</span></a>
+          <a href="../../../web/samples/"><b>制作見本</b><span>飲食店・美容室・リフォーム会社の3つ</span></a>
+          <a href="../../../column/website-checklist/"><b>作る前に決めておくこと</b><span>コラム</span></a>
+        </div>
+      </div>
+      <div class="gnav-item">
+        <a class="gnav-top" href="../../../ai/" aria-current="page">AI活用支援</a>
+        <div class="gnav-sub">
+          <a href="../../../ai/"><b>AI導入支援・コンサルティング</b><span>どの作業にAIを使うかから一緒に</span></a>
+          <a href="../../../ai/training/"><b>AI研修</b><span>頼み方・任せ方・守り方を練習</span></a>
+          <a href="../../../ai/demo/"><b>AIのデモ</b><span>ブラウザで操作できる7つの見本</span></a>
+          <a href="../../../ai/subsidy/"><b>補助金を使ったAI導入</b><span>徳島県の補助金（費用の3分の2以内）</span></a>
+        </div>
+      </div>
+      <a class="gnav-top" href="../../../column/">コラム</a>
+      <a class="gnav-top" href="../../../company/">会社概要</a>
+      <a class="gnav-top" href="../../../faq/">よくある質問</a>
       <a class="gnav-contact" href="../../../#contact">お問い合わせ</a>
     </nav>
     <div class="nav-right">
@@ -219,6 +235,17 @@
         <li><a href="../../../ai/demo/forecast/">仕込み数の予測</a></li>
         <li><a href="../../../ai/demo/training/">AI研修の教材</a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec next-sec" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 class="block-title" id="next-title">あわせて見る</h2>
+      <div class="guide">
+        <a href="../../../column/ai-first-step/"><span class="g-k">コラム</span><span class="g-t">中小企業のAI活用は、どの作業から始めるか</span><span class="g-d">白書の数字と、最初の1つを選ぶ3つの条件。</span></a>
+        <a href="../../../ai/"><span class="g-k">サービス</span><span class="g-t">AI導入支援・コンサルティング</span><span class="g-d">困っている作業と時間をうかがい、どこにAIを使うかを一緒に決めます。</span></a>
+        <a href="../../../ai/subsidy/"><span class="g-k">補助金</span><span class="g-t">補助金を使ったAI導入</span><span class="g-d">徳島県内の中小企業は、費用の3分の2以内が補助される場合があります。</span></a>
+      </div>
     </div>
   </section>
 
