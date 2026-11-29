@@ -14,9 +14,10 @@ GitHub Pages で公開する静的サイト。ビルドは不要で、ファイ�
 | `/ohkun/web/samples/` | `web/samples/index.html` | ホームページの制作見本の一覧（検索に出す） |
 | `/ohkun/web/samples/<名前>/` | `web/samples/<名前>/index.html` | 架空のお店の見本サイト。`cafe`（定食屋）・`salon`（美容室）・`reform`（リフォーム会社）。`noindex` で検索に出さず、sitemap にも載せない。O-kun のヘッダー・フッターは使わず、ページ上部に「制作見本・架空」の帯を出す |
 | `/ohkun/column/` | `column/index.html` | コラムの一覧 |
-| `/ohkun/column/<名前>/` | `column/<名前>/index.html` | コラム記事（Article の構造化データ・出典つき）。`ai-first-step`・`ai-rules`・`website-checklist` |
+| `/ohkun/column/<名前>/` | `column/<名前>/index.html` | コラム記事（Article の構造化データ・出典つき）。`ai-first-step`・`ai-rules`・`website-checklist`・`ai-request`・`ai-survey-comments`・`ai-new-hire`・`ai-internal-docs`・`ai-adoption` |
 | `/ohkun/ai/demo/` | `ai/demo/index.html` | AIのデモの一覧（7つ）と、デモの前提（架空・何を本当に動かしているか） |
 | `/ohkun/ai/demo/<名前>/` | `ai/demo/<名前>/index.html` | 各デモ。`order`（注文書の読み取り）・`estimate`（見積書の下書き）・`chat`（AIチャット）・`phone`（AI電話受付）・`search`（社内マニュアルの検索）・`forecast`（仕込み数の予測）・`training`（AI研修の教材） |
+| `/ohkun/ai/training/` | `ai/training/index.html` | AI研修の内容（身につける5つのこと・演習・組み立ての例・題材と情報の扱い） |
 | `/ohkun/ai/subsidy/` | `ai/subsidy/index.html` | 徳島県「学生起業家AI等導入枠」の補助金を使った AI 導入 |
 | `/ohkun/company/` | `company/index.html` | 会社概要 |
 | `/ohkun/faq/` | `faq/index.html` | よくある質問（FAQPage の構造化データ付き） |

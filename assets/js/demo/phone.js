@@ -84,7 +84,7 @@
   var LOGS = [
     { time: "08:12", ch: "電話", who: "40代・女性", topic: "新規予約", summary: "検診とクリーニング。来週火曜10:00で登録", status: "完了" },
     { time: "08:40", ch: "Web", who: "—", topic: "問い合わせ", summary: "土曜の診療時間と駐車場", status: "完了" },
-    { time: "09:05", ch: "電話", who: "60代・男性", topic: "予約変更", summary: "明日15:00 → 来週月曜17:30に変更", status: "完了" },
+    { time: "09:05", ch: "電話", who: "60代・男性", topic: "予約変更", summary: "明日15:00から来週月曜17:30に変更", status: "完了" },
     { time: "10:22", ch: "電話", who: "30代・男性", topic: "当日の痛み", summary: "奥歯の痛み・腫れなし。当日枠の確認が必要", status: "折り返し待ち" },
     { time: "11:48", ch: "Web", who: "—", topic: "自費の相談", summary: "ホワイトニングの費用。カウンセリング予約へ案内", status: "完了" },
     { time: "12:31", ch: "電話", who: "70代・女性", topic: "入れ歯の調整", summary: "入れ歯が当たって痛い。予約希望、日時は相談", status: "折り返し待ち" },
@@ -151,7 +151,7 @@
   function show(line) {
     if (idx === 0) logBox.innerHTML = '';
     var d = document.createElement('div');
-    d.className = 'line ' + (line.who === 'ai' ? 'ai' : 'caller');
+    d.className = 'tline ' + (line.who === 'ai' ? 'ai' : 'caller');
     d.innerHTML = '<span class="who">' + (line.who === 'ai' ? 'AI' : '電話の方') + '</span><p>' + esc(line.text) + '</p>';
     logBox.appendChild(d);
     logBox.scrollTop = logBox.scrollHeight;

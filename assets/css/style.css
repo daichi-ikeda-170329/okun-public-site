@@ -33,6 +33,18 @@ body{
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+/* 選択欄: 端末ごとの矢印を消し、右端から同じ距離に下向きの印を置く */
+select{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:42px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23596779' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+  background-size:12px 8px;
+  cursor:pointer;
+}
+select::-ms-expand{display:none}
 ::selection{background:var(--blue);color:#fff}
 .hero-lead,.sec-lead,.mission p,.feature p,.card p,.tl p,.co-copy p,.ct-copy p{
   line-break:strict;
@@ -76,8 +88,8 @@ h1,h2,h3{
 .btn{
   display:inline-flex;
   align-items:center;
-  justify-content:space-between;
-  gap:34px;
+  justify-content:center;
+  gap:10px;
   min-width:190px;
   min-height:54px;
   padding:0 22px;
@@ -94,8 +106,6 @@ h1,h2,h3{
 .btn-fill:hover{background:var(--blue);border-color:var(--blue)}
 .btn-line{background:rgba(255,255,255,.72);color:var(--navy)}
 .btn-line:hover{border-color:var(--blue);color:var(--blue)}
-.btn .ar{font-family:var(--en);transition:transform .25s}
-.btn:hover .ar{transform:translateX(4px)}
 
 /* Transparent brand lockup */
 .logo{display:inline-flex;align-items:center}
@@ -199,9 +209,8 @@ h1 .dot{color:var(--blue)}
 .feature h3{margin:19px 0 22px;font-size:clamp(31px,3.3vw,43px);font-weight:700;line-height:1.4;letter-spacing:-.04em}
 .feature-copy>p{margin:0 0 20px;color:#4e5f72;font-size:16px;line-height:1.95}
 .feature-copy>p b{color:var(--ink)}
-.feature-points{display:grid;gap:10px;margin-top:30px}
-.fp{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:15px;font-weight:700;line-height:1.8}
-.fp::before{content:"↗";display:block;flex:none;width:auto;height:auto;margin:0;border-radius:0;background:none;color:var(--blue);font-size:15px}
+.feature-points{margin:30px 0 26px;border-top:1px solid var(--line)}
+.fp{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;line-height:1.75}
 .price-box{align-self:start;padding:34px;border:1px solid #cbd6e4;border-radius:0;background:rgba(255,255,255,.72);box-shadow:none}
 .price-box .pb-label{margin:0;color:var(--sub);font:700 12px/1 var(--en);letter-spacing:.14em}
 .price-rows{margin-top:21px}
@@ -240,7 +249,7 @@ h1 .dot{color:var(--blue)}
 .tl .badge{position:static;display:inline-block;margin:0 0 17px;padding:6px 10px;border-radius:5px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em}
 .tl .badge+.stno{display:inline-block;margin-left:9px}
 .speed-note{display:flex;gap:17px;align-items:flex-start;margin-top:34px;padding:21px 24px;border:1px solid #cbd6e4;border-radius:10px;background:var(--soft);color:#425166;font-size:15px;line-height:1.85}
-.speed-note::before{content:"NOTE";width:auto;height:auto;margin-top:5px;border-radius:0;background:none;color:var(--blue);font:700 11px/1 var(--en);letter-spacing:.1em}
+.speed-note::before{content:"補足";flex:none;width:auto;height:auto;margin-top:5px;border-radius:0;background:none;color:var(--blue);font:700 12px/1.4 var(--jp);letter-spacing:.06em;white-space:nowrap}
 
 /* Company */
 #company{background:var(--paper)}
@@ -274,8 +283,8 @@ h1 .dot{color:var(--blue)}
 .form-grid textarea{resize:vertical}
 .form-grid label{font-size:14px;font-weight:700;letter-spacing:.02em}
 .form-grid label i{margin-left:6px;color:var(--blue);font-size:12px}
-.form-grid input,.form-grid select,.form-grid textarea{width:100%;margin-top:9px;padding:15px 16px;border:1px solid #ccd4de;border-radius:8px;outline:none;background:#f8f9fb;color:var(--ink);font-size:16px;transition:.2s}
-.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(36,95,202,.09)}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;margin-top:9px;padding:15px 16px;border:1px solid #ccd4de;border-radius:8px;outline:none;background-color:#f8f9fb;color:var(--ink);font-size:16px;transition:.2s}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 4px rgba(36,95,202,.09)}
 .form-note{margin:0;color:var(--faint);font-size:12px;line-height:1.75}
 .form-ok{text-align:center;padding:42px 10px}
 .form-ok .okmark{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 22px;border-radius:50%;background:#e5edf8;color:var(--blue);font-size:22px;font-weight:700}
@@ -405,7 +414,7 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
 .split h3{margin:14px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
 .split p{margin:0 0 14px;color:var(--sub);font-size:15.5px;line-height:1.9}
 .split .no{margin:0;color:var(--blue);font:700 12px/1 var(--en);letter-spacing:.12em}
-.split .more{display:inline-flex;gap:8px;color:var(--blue);font-size:14px;font-weight:700}
+.split .more{display:inline-flex;color:var(--blue);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* よくある質問 */
 .faq{border-top:2px solid var(--navy)}
@@ -540,7 +549,7 @@ ol.timeline{margin:0;padding:0;list-style:none}
 .sample>p{margin:0 0 14px;color:var(--sub);font-size:15px;line-height:1.9}
 .sample-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
 .sample-tags li{padding:2px 8px;border:1px solid #c4ccd6;border-radius:4px;color:var(--sub);font-size:12.5px;font-weight:700}
-.sample .go{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;color:var(--blue);font-size:15px;font-weight:700}
+.sample .go{margin-top:auto;align-self:flex-start;display:inline-flex;color:var(--blue);font-size:15px;font-weight:700}
 .sample .go:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1020px){
   .sample-list{grid-template-columns:1fr}
@@ -586,7 +595,7 @@ ol.timeline{margin:0;padding:0;list-style:none}
 
 /* トップ: 見て確かめる・お知らせ・ヒーローの補助リンク */
 .hero-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0}
-.hero-links a{display:inline-flex;gap:8px;align-items:center;min-height:36px;color:var(--blue);font-size:15px;font-weight:700}
+.hero-links a{display:inline-flex;align-items:center;min-height:36px;color:var(--blue);font-size:15px;font-weight:700}
 .hero-links a:hover{text-decoration:underline;text-underline-offset:3px}
 .proof-sec{background:var(--paper);border-top:1px solid var(--line)}
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -595,7 +604,8 @@ ol.timeline{margin:0;padding:0;list-style:none}
 .proof-item:hover img{border-color:var(--blue)}
 .proof-k{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .proof-t{color:var(--sub);font-size:15.5px;line-height:1.9}
-.proof-go{display:inline-flex;gap:8px;color:var(--blue);font-size:15px;font-weight:700}
+.proof-go{display:inline-flex;color:var(--blue);font-size:15px;font-weight:700}
+.proof-item:hover .proof-go{text-decoration:underline;text-underline-offset:3px}
 .news{margin-top:34px;border-top:2px solid var(--navy)}
 .news h3{margin:18px 0 6px;font-size:15px;font-weight:700}
 .news ul{margin:0;padding:0;list-style:none}
@@ -678,4 +688,32 @@ ol.timeline{margin:0;padding:0;list-style:none}
   .sec h2.title,.mission h2,.speed-head h2,.ct-copy h2{font-size:29px}
   .page-hero h1,.page-hero.has-visual h1{font-size:28px}
   .hero h1{font-size:44px}
+}
+
+/* 関連ページへのリンクの一覧（コラム・デモの末尾） */
+.demo-more{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.demo-more li{border-bottom:1px solid var(--line)}
+.demo-more a{display:flex;align-items:center;min-height:56px;padding:12px 0;font-size:15px;font-weight:700;line-height:1.6}
+.demo-more a:hover{color:var(--blue)}
+@media(max-width:1020px){.demo-more{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){.demo-more{grid-template-columns:1fr}}
+
+/* コラム: AIへの頼み方などの例文 */
+.article .ex{margin:0 0 20px;padding:16px 18px;border-radius:8px;background:#f3f5f8;color:var(--ink);font-size:15px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.article .ex-label{margin:0 0 6px!important;color:var(--sub)!important;font-size:13px!important;font-weight:700;line-height:1.6!important}
+.article .tbl th{white-space:normal}
+.split .note{margin:0;color:var(--faint);font-size:13px;line-height:1.8}
+/* 1列目が短い見出しの表（3列以上） */
+.tbl.lead-col tbody th{width:16%;min-width:6.5em}
+@media(max-width:780px){.tbl.lead-col tbody th{width:auto}}
+.article .tbl.lead-col tbody th{width:24%}
+@media(max-width:780px){
+  .tbl.lead-col thead{display:none}
+  .tbl.lead-col,.tbl.lead-col tbody,.tbl.lead-col tr,.tbl.lead-col th,.tbl.lead-col td{display:block;width:auto}
+  .tbl.lead-col tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .tbl.lead-col tbody th,.tbl.lead-col td{padding:0;border:0}
+  .tbl.lead-col tbody th{margin:0 0 6px;color:var(--ink)}
+  .tbl.lead-col td+td{margin-top:6px}
+  .tbl.lead-col td[data-label]::before{content:attr(data-label);display:block;color:var(--sub);font-size:12.5px;font-weight:700;line-height:1.7}
+  .article .tbl.lead-col tbody th{width:auto}
 }
