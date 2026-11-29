@@ -19,7 +19,7 @@
       badWhy: '誰が読むのか、何を残したいのかが無いため、「話し合いました」で終わる要約になります。決まったことも、次にやることも分かりません。',
       good: '次の会議メモを、会議に出られなかった社員向けに要約してください。\n・最初に、決まったことを箇条書きで\n・次に、誰が・何を・いつまでにやるかを表で\n・決まっていないことは「未定」と書き、推測で埋めない\n（会議メモを貼り付け。お客様の名前や連絡先は消してから貼る）',
       goodOut: '決まったこと\n・年末イベントは12月20日（土）に行う\n・会場は本社の1階\n\nやること\n| 誰が | 何を | いつまでに |\n| 山下 | 案内のチラシ | 12月6日 |\n| 森 | 会場の机と椅子の手配 | 12月13日 |\n\n未定\n・当日の受付の担当\n・予算の上限',
-      points: ['読む人を決める（出席しなかった人向け）', '並べ方を指定する（決定事項 → やること → 未定）', '分からないことは推測で埋めさせない', '貼る前に、個人情報を消す']
+      points: ['読む人を決める（出席しなかった人向け）', '並べ方を指定する（決定事項、やること、未定の順）', '分からないことは推測で埋めさせない', '貼る前に、個人情報を消す']
     },
     {
       title: 'チラシの文案',
@@ -36,15 +36,33 @@
   var pair = document.getElementById('trPair');
   var pts = document.getElementById('trPoints');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 答えの例の中の「| 誰が | 何を |」の行は、小さな表にして見せる */
+  function fmt(text) {
+    var out = [], rows = [];
+    function flush() {
+      if (!rows.length) return;
+      var cells = rows.map(function (r) { return r.replace(/^\s*\||\|\s*$/g, '').split('|').map(function (c) { return esc(c.trim()); }); });
+      out.push('<table class="dtbl out-tbl"><thead><tr>' + cells[0].map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        cells.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>');
+      rows = [];
+    }
+    text.split('\n').forEach(function (line) {
+      if (/^\s*\|/.test(line)) { rows.push(line); return; }
+      flush();
+      out.push(esc(line) + '\n');
+    });
+    flush();
+    return out.join('');
+  }
 
   function show(i) {
     var c = CASES[i];
     pair.innerHTML =
       '<div><h4><span class="flag mute">よくある頼み方</span></h4><p class="out-label">頼み方</p><p class="prompt">' + esc(c.bad) + '</p>' +
-      '<p class="out-label">AIの答えの例（説明のための例文）</p><p class="out">' + esc(c.badOut) + '</p>' +
+      '<p class="out-label">AIの答えの例（説明のための例文）</p><div class="out">' + fmt(c.badOut) + '</div>' +
       '<p class="small" style="margin:12px 0 0;color:var(--sub)">' + esc(c.badWhy) + '</p></div>' +
       '<div><h4><span class="flag solid">研修で練習する頼み方</span></h4><p class="out-label">頼み方</p><p class="prompt">' + esc(c.good) + '</p>' +
-      '<p class="out-label">AIの答えの例（説明のための例文）</p><p class="out">' + esc(c.goodOut) + '</p></div>';
+      '<p class="out-label">AIの答えの例（説明のための例文）</p><div class="out">' + fmt(c.goodOut) + '</div></div>';
     pts.innerHTML = '<p class="pane-h" style="margin:24px 0 10px">この題材で練習すること</p><ol class="meter steps">' +
       c.points.map(function (p, k) { return '<li><b class="ok">' + (k + 1) + '</b><span>' + esc(p) + '</span></li>'; }).join('') + '</ol>';
   }
@@ -67,8 +85,8 @@
     { name: '相手', re: /(向け|相手|読む人|お客|取引先|社員|上司|部下|担当|様|あなたは|立場)/, ok: '誰に向けたものか、または役割が書かれています。', ng: '読む人や、AIの立場（「あなたは〇〇の担当です」）を書きましょう。' },
     { name: '材料', test: function (t) { return t.length >= 60 || /[・:：]/.test(t) || /\n/.test(t); }, ok: '答えの元になる事実や材料が渡されています。', ng: '日付・数量・経緯など、AIが知らない事実を箇条書きで渡しましょう。' },
     { name: '形式', re: /(\d+\s*(字|行|文|つ|個|案|件)|箇条書き|表で|表に|見出し|段落|以内|程度)/, ok: '長さや形式が決められています。', ng: '長さ（〇字以内）や形式（箇条書き・表）を決めましょう。' },
-    { name: '調子', re: /(丁寧|やわらか|敬語|くだけ|かたく|使わない|避け|しない|ないように|調子|トーン)/, ok: '書き方の調子や、避けることが書かれています。', ng: '書き方の調子や、使ってほしくない言葉を書きましょう。' },
-    { name: '確認', re: /(推測|未定|分からない|わからない|確認|根拠|出典|あとで)/, ok: '分からないことの扱いや、確かめ方が書かれています。', ng: '分からないことは推測で埋めない、など確かめ方を書きましょう。' }
+    { name: '調子', re: /(丁寧|やわらか|敬語|くだけ|かたく|使わない|避け|しない|ないよう|聞こえ|大げさ|調子|トーン)/, ok: '書き方の調子や、避けることが書かれています。', ng: '書き方の調子や、使ってほしくない言葉を書きましょう。' },
+    { name: '確認', re: /(推測|未定|分からない|確認|確かめ|根拠|出典|あとで)/, ok: '分からないことの扱いや、確かめ方が書かれています。', ng: '分からないことは推測で埋めない、など確かめ方を書きましょう。' }
   ];
   var RISK = [
     { re: /0\d{1,4}[-ー]\d{1,4}[-ー]\d{3,4}/, msg: '電話番号らしき文字列があります。' },
@@ -89,9 +107,9 @@
       return '<li><b class="' + (hit ? 'ok' : 'ng') + '">' + (hit ? '○ ' : '— ') + c.name + '</b><span>' + (hit ? c.ok : c.ng) + '</span></li>';
     }).join('');
     var risks = RISK.filter(function (r) { return r.re.test(t); });
-    var html = '<p style="margin:0"><span class="big-num">' + n + '<small>／6 観点</small></span></p><ul class="meter">' + rows + '</ul>';
+    var html = '<p style="margin:0"><span class="big-num">' + n + '<small>／6観点</small></span></p><ul class="meter">' + rows + '</ul>';
     if (risks.length) {
-      html += '<div class="summary" style="margin-top:16px"><h4><span class="flag solid">入れる前に確認</span></h4><p>' + risks.map(function (r) { return esc(r.msg); }).join('<br>') + ' 個人情報や社外秘は、AIに入れる前に消すか伏せましょう。</p></div>';
+      html += '<div class="summary" style="margin-top:16px"><h4><span class="flag solid">入れる前に確認</span></h4><p>' + risks.map(function (r) { return esc(r.msg); }).join('<br>') + '<br>個人情報や社外秘は、AIに入れる前に消すか伏せましょう。</p></div>';
     }
     out.innerHTML = html;
   }

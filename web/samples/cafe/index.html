@@ -26,10 +26,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f6f1e8;--paper:#fffdf8;--ink:#2b2a26;--green:#2f4a3a;--terra:#b0542f;--sub:#5a564d;--line:#e3d9c8}
+:root{--bg:#f6f1e8;--paper:#fffdf8;--ink:#2b2a26;--green:#2f4a3a;--terra:#a64d2a;--sub:#5a564d;--line:#e3d9c8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.9;line-break:strict;-webkit-font-smoothing:antialiased}
+p,li,h2,h3{text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
@@ -74,7 +75,7 @@ h2{margin:0 0 10px;color:var(--green);font-size:30px;letter-spacing:.04em}
 .card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .card .ph{aspect-ratio:4/3;background:#e9e0d0}
 .card .ph img{width:100%;height:100%;object-fit:cover}
-.card div{padding:16px 18px 18px}
+.card>div:not(.ph){padding:16px 18px 18px}
 .card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:18px}
 .card h3 b{color:var(--terra);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card p{margin:0;color:var(--sub);font-size:14px}
@@ -109,17 +110,18 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:13px;text-align:center}
   .cards{grid-template-columns:1fr;gap:18px}
   .card{display:grid;grid-template-columns:48% 1fr;align-items:center}
   .card .ph{margin:8px 0 8px 8px;padding:0;border-radius:9px;overflow:hidden}
-  .card div{padding:14px 14px 14px 16px}
+  .card>div:not(.ph){padding:14px 14px 14px 16px}
   .card h3{flex-direction:column;gap:0;font-size:16px}
   .menu-list{grid-template-columns:1fr}
   section{padding:56px 0}
   h2{font-size:25px}
   .h2s{margin-bottom:26px}
 }
+.nobr{white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="okun-bar"><span>株式会社O-kunの制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
+<div class="okun-bar"><span><span class="nobr">株式会社O-kun</span>の制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
 
 <header>
   <div class="w">
@@ -213,13 +215,13 @@ footer{padding:32px 0 48px;color:var(--sub);font-size:13px;text-align:center}
     <div class="w">
       <h2 id="rt">ご予約</h2>
       <p>お席の予約は、お電話かInstagramのメッセージで承ります。架空のお店のため、番号とアカウントは載せていません。</p>
-      <a class="b" href="#top">ページの先頭へ</a>
+      <a class="b" href="../">制作見本の一覧へ戻る</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>こもれび食堂（架空のお店）｜制作見本: 株式会社O-kun</p>
+  <p>こもれび食堂（架空のお店）｜制作見本: <span class="nobr">株式会社O-kun</span></p>
 </footer>
 </body>
 </html>

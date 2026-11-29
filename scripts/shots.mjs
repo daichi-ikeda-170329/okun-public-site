@@ -84,8 +84,12 @@ async function main() {
     await p.addStyleTag({ content: hide });
     const el = await p.$(n === 'training' ? '.pair' : '.stage');
     await el.scrollIntoViewIfNeeded();
-    const box = await el.boundingBox();
-    await p.screenshot({ path: `${OUT}/demo-${n}-pc.jpg`, type: 'jpeg', quality: 82, clip: { x: box.x, y: box.y, width: box.width, height: Math.round(box.width * 0.625) } });
+    const b0 = await el.boundingBox();
+    const sy = await p.evaluate(() => scrollY);
+    // 研修の比較欄は枠が無いので、左右に余白を付けて切り抜く。fullPage で、画面の下にはみ出す分も 16:10 で撮る
+    const pad = n === 'training' ? 24 : 0;
+    const box = { x: b0.x - pad, y: b0.y + sy - pad, width: b0.width + pad * 2 };
+    await p.screenshot({ path: `${OUT}/demo-${n}-pc.jpg`, type: 'jpeg', quality: 82, fullPage: true, clip: { x: box.x, y: box.y, width: box.width, height: Math.round(box.width * 0.625) } });
     await ctx.close();
   }
 

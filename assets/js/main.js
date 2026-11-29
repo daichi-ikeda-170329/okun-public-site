@@ -11,6 +11,14 @@
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && gnav.classList.contains('open')) {
+        gnav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'メニューを開く');
+        menuBtn.focus();
+      }
+    });
     gnav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         gnav.classList.remove('open');

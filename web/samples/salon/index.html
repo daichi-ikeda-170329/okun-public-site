@@ -25,10 +25,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f4f2ef;--ink:#1d1c1b;--sub:#5d5955;--line:#dcd6d0;--rose:#9c6c70;--paper:#fff}
+:root{--bg:#f4f2ef;--ink:#1d1c1b;--sub:#5d5955;--line:#dcd6d0;--rose:#86575b;--paper:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.95;letter-spacing:.03em;line-break:strict;-webkit-font-smoothing:antialiased}
+p,li,h2,h3{text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center;letter-spacing:0}
@@ -86,7 +87,7 @@ dt,dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px
 dt{color:var(--sub)}
 .map-note{margin:10px 0 0;color:var(--sub);font-size:13px}
 .cta-b{text-align:center;background:var(--ink);color:#fff;border:0}
-.cta-b .en{font-size:48px;margin:0}
+.cta-b .en{font-size:48px;margin:0 auto;max-width:none}
 .cta-b p{margin:10px auto 28px;max-width:520px;color:#cfcac5}
 .cta-b a{display:inline-block;padding:14px 38px;border:1px solid #fff;text-decoration:none}
 footer{padding:32px 0 48px;text-align:center;color:var(--sub);font-size:12px}
@@ -106,10 +107,11 @@ footer{padding:32px 0 48px;text-align:center;color:var(--sub);font-size:12px}
   .sh .en{font-size:36px}
 }
 @media(max-width:560px){.hero-photo{aspect-ratio:1}}
+.nobr{white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="okun-bar"><span>株式会社O-kunの制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
+<div class="okun-bar"><span><span class="nobr">株式会社O-kun</span>の制作見本です。お店と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
 
 <header>
   <div class="w">
@@ -199,13 +201,13 @@ footer{padding:32px 0 48px;text-align:center;color:var(--sub);font-size:12px}
     <div class="w">
       <p class="en" id="r">Reservation</p>
       <p>ご予約はWebの予約ページから24時間受け付けます。架空のお店のため、この見本では予約ページにはつながりません。</p>
-      <a href="#top">ページの先頭へ</a>
+      <a href="../">制作見本の一覧へ戻る</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>hair salon tone（架空のお店）｜制作見本: 株式会社O-kun</p>
+  <p>hair salon tone（架空のお店）｜制作見本: <span class="nobr">株式会社O-kun</span></p>
 </footer>
 </body>
 </html>

@@ -23,10 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--navy:#14304f;--ink:#1b2430;--sub:#56606d;--line:#dde3ea;--wood:#b9762a;--soft:#f2f5f8}
+:root{--navy:#14304f;--ink:#1b2430;--sub:#56606d;--line:#dde3ea;--wood:#94591c;--soft:#f2f5f8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:16px;line-height:1.85;line-break:strict;-webkit-font-smoothing:antialiased}
+p,li,h2,h3,td,th{text-wrap:pretty}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .okun-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 16px;background:#152238;color:#fff;font:500 12.5px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
@@ -61,7 +62,7 @@ h2{margin:0 0 32px;font-size:30px;font-weight:900;color:var(--navy)}
 .work{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .work .ph{aspect-ratio:4/3;background:#dfe5ec}
 .work .ph img{width:100%;height:100%;object-fit:cover}
-.work div{padding:16px 18px 18px}
+.work>div:not(.ph){padding:16px 18px 18px}
 .work h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
 .work p{margin:0;color:var(--sub);font-size:14px}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
@@ -82,14 +83,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-
 .chips li{padding:5px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:500}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--navy)}
+summary{cursor:pointer;padding:16px 0 16px 1.2em;text-indent:-1.2em;font-weight:700;color:var(--navy)}
 details p{margin:0 0 16px;color:var(--sub)}
 form{display:grid;gap:16px;padding:32px;border-radius:12px;background:#fff;border:1px solid var(--line)}
 label{display:grid;gap:6px;font-size:14px;font-weight:700}
-input,select,textarea{width:100%;padding:12px 14px;border:1px solid #c9d2dc;border-radius:6px;font:inherit;font-size:16px;background:#fafbfc}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #c9d2dc;border-radius:6px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fafbfc}
+select{-webkit-appearance:none;appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23596779' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;cursor:pointer}
 form button{min-height:54px;border:0;border-radius:6px;background:var(--wood);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .sent{margin:0;padding:14px 16px;border-radius:6px;background:var(--soft);color:var(--navy);font-weight:700}
-footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;text-align:center}
+footer{padding:30px 20px 48px;background:var(--navy);color:#c3cfdc;font-size:13px;text-align:center}
 @media(max-width:960px){
   .works{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:1fr}
@@ -104,7 +106,7 @@ footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;t
   .trust div,.trust div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
   .trust div:last-child{border-bottom:0}
   .works{gap:12px}
-  .work div{padding:12px}
+  .work>div:not(.ph){padding:12px}
   .work h3{font-size:15px}
   .work p{font-size:13px}
   .about,.qa{grid-template-columns:1fr;gap:28px}
@@ -113,11 +115,18 @@ footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;t
   h2{font-size:25px}
   form{padding:22px}
   th,td{padding:12px 10px}
+  .price thead{display:none}
+  .price tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .price td{padding:0;border:0}
+  .price td:first-child{font-weight:700}
+  .price td:nth-child(2){grid-column:1;grid-row:2;color:var(--sub);font-size:14px}
+  .price td.n{grid-column:2;grid-row:1/span 2;align-self:center}
 }
+.nobr{white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="okun-bar"><span>株式会社O-kunの制作見本です。会社と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
+<div class="okun-bar"><span><span class="nobr">株式会社O-kun</span>の制作見本です。会社と内容は架空で、写真はAIで作ったイメージです。</span><a href="../">制作見本の一覧へ</a></div>
 
 <header>
   <div class="w">
@@ -165,7 +174,7 @@ footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;t
       <p class="eh">PRICE</p>
       <h2 id="p">費用の目安</h2>
       <div style="overflow-x:auto">
-        <table>
+        <table class="price">
           <thead><tr><th>工事</th><th>内容</th><th style="text-align:right">目安（税込）</th></tr></thead>
           <tbody>
             <tr><td>トイレの交換</td><td>便器・便座の交換（床の張り替えは別）</td><td class="n">160,000円〜</td></tr>
@@ -219,11 +228,11 @@ footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;t
         <p class="eh">CONTACT</p>
         <h2 id="fo">無料見積のご依頼</h2>
         <form id="estForm">
-          <label>お名前<input type="text" autocomplete="off" placeholder="例: 徳島 太郎"></label>
+          <label>お名前<input type="text" autocomplete="off" placeholder="例：徳島 太郎"></label>
           <label>ご相談の内容<select><option>水回り</option><option>外壁・屋根</option><option>内装</option><option>小さな修理</option><option>その他</option></select></label>
-          <label>くわしい内容<textarea rows="4" placeholder="例: トイレの水が止まりにくい。交換も考えている"></textarea></label>
+          <label>くわしい内容<textarea rows="4" placeholder="例：トイレの水が止まりにくい。交換も考えている"></textarea></label>
           <button type="submit">見積を依頼する</button>
-          <p class="sent" id="sent" hidden>制作見本のため、送信はされません。実際の制作では、届いた内容がメールで届き、自動で受付の返信が送られるように作ります。</p>
+          <p class="sent" id="sent" hidden>制作見本のため、送信はされません。実際の制作では、送信された内容がメールで届き、自動で受付の返信が送られるように作ります。</p>
         </form>
       </div>
     </div>
@@ -231,7 +240,7 @@ footer{padding:30px 0 48px;background:var(--navy);color:#c3cfdc;font-size:13px;t
 </main>
 
 <footer>
-  <p>みなと住まい工房（架空の会社）｜制作見本: 株式会社O-kun</p>
+  <p>みなと住まい工房（架空の会社）｜制作見本: <span class="nobr">株式会社O-kun</span></p>
 </footer>
 <script>
 document.getElementById('estForm').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('sent').hidden = false; });

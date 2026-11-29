@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お客様アンケートの自由記述を、AIで分類する手順｜株式会社O-kun</title>
+<meta name="description" content="アンケートやクチコミの自由記述は、AIに分類させると傾向をつかみやすくなります。いきなり全件を任せず、分け方をAIと決め、10件で試してから広げる手順と、結果の確かめ方をまとめました。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="株式会社O-kun">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/">
+<link rel="icon" href="../../assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="AI向けの会社案内（llms.txt）">
+<meta property="og:url" content="https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="株式会社O-kun">
+<meta property="og:title" content="お客様アンケートの自由記述を、AIで分類する手順｜株式会社O-kun">
+<meta property="og:description" content="アンケートやクチコミの自由記述は、AIに分類させると傾向をつかみやすくなります。いきなり全件を任せず、分け方をAIと決め、10件で試してから広げる手順と、結果の確かめ方をまとめました。">
+<meta property="og:image" content="https://ohkun1121-del.github.io/ohkun/assets/img/og/col-ai-survey-comments.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="お客様アンケートの自由記述を、AIで分類する手順｜株式会社O-kun">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ohkun1121-del.github.io/ohkun/#organization",
+      "name": "株式会社O-kun",
+      "url": "https://ohkun1121-del.github.io/ohkun/",
+      "logo": "https://ohkun1121-del.github.io/ohkun/o-kun-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/ohkun1121/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/#webpage",
+      "url": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/",
+      "name": "お客様アンケートの自由記述を、AIで分類する手順｜株式会社O-kun",
+      "description": "アンケートやクチコミの自由記述は、AIに分類させると傾向をつかみやすくなります。いきなり全件を任せず、分け方をAIと決め、10件で試してから広げる手順と、結果の確かめ方をまとめました。",
+      "isPartOf": {
+        "@id": "https://ohkun1121-del.github.io/#website"
+      },
+      "about": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "inLanguage": "ja",
+      "dateModified": "2026-11-29",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ohkun1121-del.github.io/ohkun/assets/img/og/col-ai-survey-comments.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://ohkun1121-del.github.io/ohkun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "コラム",
+          "item": "https://ohkun1121-del.github.io/ohkun/column/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "お客様アンケートの自由記述を、AIで分類する手順",
+          "item": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/#article",
+      "headline": "お客様アンケートの自由記述を、AIで分類する手順",
+      "description": "アンケートやクチコミの自由記述は、AIに分類させると傾向をつかみやすくなります。いきなり全件を任せず、分け方をAIと決め、10件で試してから広げる手順と、結果の確かめ方をまとめました。",
+      "url": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/",
+      "mainEntityOfPage": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/column/ai-survey-comments/#webpage"
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "publisher": {
+        "@id": "https://ohkun1121-del.github.io/ohkun/#organization"
+      },
+      "inLanguage": "ja",
+      "articleSection": "AI活用",
+      "image": "https://ohkun1121-del.github.io/ohkun/assets/img/og/col-ai-survey-comments.jpg",
+      "citation": [
+        "個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」"
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../../" aria-label="株式会社O-kun トップへ">
+      <span class="logo-lockup"><img src="../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" decoding="async"></span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <a href="../../web/">ホームページ制作</a>
+      <a href="../../ai/">AI活用支援</a>
+      <a href="../../company/">会社概要</a>
+      <a href="../../faq/">よくある質問</a>
+      <a class="gnav-contact" href="../../#contact">お問い合わせ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igHead" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igHead)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg>
+      </a>
+      <a class="nav-cta" href="../../#contact">無料相談</a>
+      <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs" aria-label="パンくずリスト">
+        <li><a href="../../">トップ</a></li><li><a href="../../column/">コラム</a></li><li aria-current="page">お客様アンケートの自由記述を、AIで分類する手順</li>
+      </ol>
+      <p class="eyebrow">コラム</p>
+      <h1>お客様アンケートの自由記述を、<br>AIで分類する手順</h1>
+      <p class="page-lead">アンケートやクチコミの自由記述は、AIに分類させると傾向をつかみやすくなります。いきなり全件を任せず、分け方をAIと決め、10件で試してから広げる手順と、結果の確かめ方をまとめました。</p>
+      <p class="article-date"><time datetime="2026-11-29">2026年11月29日</time>　<span class="nobr">株式会社O-kun</span></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="本文">
+    <div class="wrap">
+      <div class="article-layout">
+      <article class="article">
+        <div class="article-sum">
+          <p class="article-sum-h">この記事の要点</p>
+          <ul>
+            <li>自由記述の分類は、いきなり全件をAIに任せず、分け方（分類と定義）を決めて10件ほどで試してから広げます。</li>
+            <li>分け方を決めるときは、先にAIに質問させると、自分で気づいていなかった前提が出てきます。</li>
+            <li>結果は、件数の合計と、根拠の原文で確かめます。名前や連絡先は、AIに渡す前に消しておきます。</li>
+          </ul>
+        </div>
+
+        <h2 id="why">自由記述の分類に時間がかかる理由</h2>
+        <p>「満足度」のような選択式の回答は集計すれば終わりますが、「ご意見・ご感想」の欄は1件ずつ読まないと傾向がつかめません。件数が増えるほど読み切れなくなり、印象に残った数件の声だけで判断してしまいがちです。</p>
+        <p>AIは、文章を読んで「これは味についての意見」「これは待ち時間への不満」のように分けるのが得意です。ただし、分け方を決めずに「分析して」と頼むと、毎回ちがう基準で分けたり、どこにも当てはまらない意見を無理に押し込んだりします。大事なのは、<b>分け方を先に固めてから全件に広げる</b>ことです。</p>
+
+        <h2 id="before">始める前に：名前と連絡先を消す</h2>
+        <p>アンケートには、名前・電話番号・メールアドレスが含まれていることがあります。分類に必要なのは意見の文章だけなので、AIに渡す前にこれらの列を消し、代わりに「行番号」を振っておきます。行番号があれば、あとで元のデータと照らし合わせられます。</p>
+        <p>個人情報保護委員会は、個人情報を含む指示文を生成AIに入力するときは、利用目的の範囲内かを十分に確かめるよう注意を呼びかけています<a class="fn" href="#src">［1］</a>。会社として使ってよいと決めたツールで、入力した内容が学習に使われない設定になっているかも確かめておきます（<a href="../../column/ai-rules/">社内ルールの作り方</a>）。</p>
+
+        <h2 id="steps">分類の5つの手順</h2>
+        <p>架空の洋菓子店が、来店アンケート80件の「ご意見」欄を分類する場面を例にします。</p>
+        <ol>
+          <li><span><b>目的を伝えて、先にAIに質問させる。</b>「来店アンケートのご意見を分類して、来月の改善に使いたい。まず、分類の目的や条件について私に質問してください」と頼みます。AIから「改善の対象は商品か、店の運営か」「良い意見も分けるか」と聞かれ、答えるうちに目的がはっきりします。</span></li>
+          <li><span><b>分類の案と、それぞれの定義を出させる。</b>分類の名前だけでなく「どんな意見をそこに入れるか」の定義と、その分け方にした理由も書かせます。</span></li>
+          <li><span><b>10件で試して、原文と照らす。</b>行番号1〜10だけを分類させ、1件ずつ原文と見比べます。迷う例が出たら定義を直します。</span></li>
+          <li><span><b>基準を固めてから、全件に広げる。</b>直した定義で全件を分類させます。最初から全件で始めると、ずれた基準のまま80件を処理してしまい、やり直しになります。</span></li>
+          <li><span><b>件数と代表的な原文でまとめる。</b>分類ごとの件数と、その分類を代表する原文を2件ずつ、行番号つきで出させます。</span></li>
+        </ol>
+        <p>手順2で出てきた分け方を、手順3で直した結果が、たとえば次のような表です（架空の例）。</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>分類</th><th>入れる意見（定義）</th></tr></thead>
+            <tbody>
+              <tr><th>味・品質</th><td>商品の味、甘さ、食感、見た目についての意見</td></tr>
+              <tr><th>品ぞろえ</th><td>商品の種類、季節の商品、売り切れについての意見</td></tr>
+              <tr><th>価格</th><td>値段の高い・安い、量と値段の釣り合いについての意見</td></tr>
+              <tr><th>接客</th><td>店員の説明や対応、言葉づかいについての意見</td></tr>
+              <tr><th>待ち時間・混雑</th><td>レジの待ち時間、店内の混み具合についての意見（「接客」と迷ったら、待った時間の話はこちら）</td></tr>
+              <tr><th>店の設備</th><td>駐車場、座席、支払い方法についての意見</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>手順3で使える頼み方の例です。</p>
+        <p class="ex">決めた分類と定義に沿って、行番号1〜10のご意見を分類してください。
+        ・1つのご意見が複数の分類に当てはまるときは、すべて選んでよい
+        ・それぞれ「良い意見」「改善を求める意見」「どちらとも言えない」のどれかも付ける
+        ・どの分類にも当てはまらないものは、無理に入れず「該当なし」として別に示す
+        ・表の列は「行番号」「分類」「良い・改善・どちらとも」「根拠の原文」にする</p>
+
+        <h2 id="check">結果の確かめ方</h2>
+        <ul>
+          <li><span><b>件数の合計を見る。</b>1件のご意見が複数の分類に入るときは、分類ごとの件数を足すと全体の件数より多くなります。全体の件数（分母）を何にするかを、頼むときに決めておきます。</span></li>
+          <li><span><b>原文を開いて確かめる。</b>代表例として出てきた原文が、本当にその行にあるかを元のデータで確かめます。AIは、それらしい文を作ってしまうことがあるからです。</span></li>
+          <li><span><b>「該当なし」を読む。</b>どこにも入らなかった意見に、新しい分類が必要な声が隠れていることがあります。</span></li>
+        </ul>
+
+        <h2 id="read">数字を読むときの注意</h2>
+        <p>分類ごとの件数が出ると、それだけで結論を出したくなります。次の2つに気をつけます。</p>
+        <ul>
+          <li><span><b>件数が少ない分類の割合は、大きく振れます。</b>3件しかない分類で「2件が不満」でも、たまたまかもしれません。割合と一緒に件数を必ず見ます。</span></li>
+          <li><span><b>関係があることと、原因であることは別です。</b>「待ち時間への不満が多い人ほど満足度が低い」と分かっても、待ち時間を短くすれば満足度が上がるとまでは言えません。AIには「数字と原文から分かること」と「追加で確かめるべきこと」を分けて書かせます。</span></li>
+        </ul>
+        <p>こうして整理した結果は、改善の優先順位を決める材料になります。決めるのは、お店の事情を知っている人です。</p>
+
+        <h2 id="src">出典</h2>
+        <ol class="sources">
+          <li><span>個人情報保護委員会「生成AIサービスの利用に関する注意喚起等について」（2023年6月2日）。<a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/" target="_blank" rel="noopener">掲載ページ</a></span></li>
+        </ol>
+        <p class="note">この記事は2026年11月29日時点の情報で書いています。例に出てくる会社や数字は、説明のための架空のものです。ガイドラインや制度は改訂されることがあるため、最新の内容は各機関のページでご確認ください。</p>
+      </article>
+      <aside class="article-side" aria-label="目次と相談">
+        <nav class="toc" aria-label="目次"><p class="toc-h">目次</p><ol><li><a href="#why">自由記述の分類に時間がかかる理由</a></li><li><a href="#before">始める前に：名前と連絡先を消す</a></li><li><a href="#steps">分類の5つの手順</a></li><li><a href="#check">結果の確かめ方</a></li><li><a href="#read">数字を読むときの注意</a></li><li><a href="#src">出典</a></li></ol></nav>
+        <div class="side-cta"><p>アンケートや問い合わせの記録の活用を、ご相談いただけます。</p><a class="btn btn-fill" href="../../?kind=AIコンサルティング#contact">無料で相談する</a></div>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 class="block-title" id="more-title">ほかのコラム</h2>
+      <ul class="demo-more">
+        <li><a href="../../column/ai-request/">AIの答えが期待と違うときに見直す4つのこと</a></li>
+        <li><a href="../../column/ai-internal-docs/">社内のマニュアルや規程をAIに読ませる前に</a></li>
+        <li><a href="../../column/">コラムの一覧</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>お客様の声を、次の改善に使える形に</h2>
+        <p>アンケートや問い合わせの記録を、どう集めてどう読むかから一緒に考えます。</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-fill" href="../../?kind=AIコンサルティング#contact">無料で相談する</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-co">
+        <a class="logo" href="../../" aria-label="株式会社O-kun トップへ">
+          <span class="logo-lockup"><img src="../../assets/img/logo.webp" alt="株式会社O-kun" width="480" height="120" loading="lazy" decoding="async"></span>
+        </a>
+        <p><span class="nobr">株式会社O-kun</span>（オークン）<br>徳島県徳島市<br>法人番号 8480001012955</p>
+      </div>
+      <div class="foot-col">
+        <h2>サービス</h2>
+        <ul>
+          <li><a href="../../web/">ホームページ制作・運用</a></li>
+          <li><a href="../../web/samples/">ホームページの制作見本</a></li>
+          <li><a href="../../ai/">AI導入支援・コンサルティング・研修</a></li>
+          <li><a href="../../ai/training/">AI研修の内容</a></li>
+          <li><a href="../../ai/demo/">AIのデモ</a></li>
+          <li><a href="../../ai/subsidy/">補助金を使ったAI導入</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>会社情報</h2>
+        <ul>
+          <li><a href="../../company/">会社概要</a></li>
+          <li><a href="../../faq/">よくある質問</a></li>
+          <li><a href="../../column/">コラム</a></li>
+          <li><a href="../../#contact">お問い合わせ</a></li>
+          <li><a href="../../privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>SNS</h2>
+        <ul>
+          <li><a class="ig" href="https://www.instagram.com/ohkun1121/" target="_blank" rel="noopener" aria-label="Instagramを開く（新しいタブ）"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igFoot" cx="30%" cy="100%" r="115%"><stop offset="0" stop-color="#ffd600"/><stop offset=".28" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ff0169"/><stop offset=".82" stop-color="#d300c5"/><stop offset="1" stop-color="#7638fa"/></radialGradient></defs><rect width="32" height="32" rx="8.5" fill="url(#igFoot)"/><rect x="7.4" y="7.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="16" cy="16" r="4.25" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="22.05" cy="9.95" r="1.35" fill="#fff"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <span><span class="nobr">株式会社O-kun</span>｜徳島県徳島市のホームページ制作・AI導入支援</span>
+      <span>© 2025–2026 <span class="nobr">O-kun</span> Inc.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
