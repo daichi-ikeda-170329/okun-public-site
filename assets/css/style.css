@@ -756,3 +756,4 @@ p,li,dd,td,th,summary,.page-lead,.note{text-wrap:pretty}
   .prose li .text-link,.sv-links a,.split .more,.proof-go,.sample .go,.demo-item .go{display:inline-flex;align-items:center;min-height:44px}
   .gnav.open a[aria-current="page"]::after{bottom:-1px}
 }
+@media(max-width:780px){.tbl.lead-col td.num{text-align:left}}
